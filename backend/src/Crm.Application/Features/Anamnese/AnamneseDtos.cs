@@ -23,9 +23,10 @@ public record AnamneseIntake(
     decimal? Peso, decimal? Altura, string? MotivoEstetico,
     bool AceiteDeclaracao, RespostasAnamnese? Respostas);
 
+/// <summary>Website: campo-isca anti-robô (escondido no formulário; pessoa de verdade deixa vazio).</summary>
 public record IntakeRequest(
     Guid? ProcedimentoInteresseId, string? ProcedimentoInteresseTexto,
-    PacienteIntake Paciente, AnamneseIntake Anamnese);
+    PacienteIntake Paciente, AnamneseIntake Anamnese, string? Website = null);
 
 public record IntakeResultado(Guid SolicitacaoId, Guid PacienteId, decimal? Imc, string Mensagem);
 

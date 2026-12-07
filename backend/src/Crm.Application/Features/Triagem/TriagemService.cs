@@ -35,7 +35,7 @@ public class TriagemService
             .Select(s => new SolicitacaoListItem(
                 s.Id, s.PacienteId, s.Paciente!.Nome, s.Paciente.Telefone,
                 s.ProcedimentoInteresse != null ? s.ProcedimentoInteresse.Nome : (s.ProcedimentoInteresseTexto ?? "—"),
-                s.Status, s.DataEnvio))
+                s.Status, s.DataEnvio, s.Origem, s.ViaLinkPublico))
             .ToListAsync(ct);
 
         return Result.Ok(itens);

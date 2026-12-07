@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { useParams } from 'react-router-dom'
-import { publicAnamneseApi } from '../../api/services'
+import { useParams, useSearchParams } from 'react-router-dom'
+import { publicAnamneseApi, publicClinicaApi } from '../../api/services'
 import { mensagemErro } from '../../api/client'
 import { Field } from '../../components/ui'
 import { Spinner } from '../../components/Spinner'
@@ -78,7 +78,17 @@ function rascunhoTemConteudo(r: Rascunho): boolean {
 const PERGUNTAS = PERGUNTAS_ANAMNESE
 
 export function AnamnesePublicaPage() {
-  const { token = '' } = useParams()
+  // Duas portas para o mesmo formulário: /anamnese/:token (link enviado pela equipe, uso único)
+  // e /anamnese/c/:codigo?origem=… (link fixo da clínica: bio do Instagram, QR code, anúncio).
+  const { token = '', codigo = '' } = useParams()
+  const [busca] = useSearchParams()
+  const origem = busca.get('origem') ?? ''
+  const chave = codigo ? `c-${codigo}` : token
+  const fonte = codigo
+    ? { abrir: () => publicClinicaApi.abrir(codigo), submeter: (p: unknown) => publicClinicaApi.submeter(codigo, origem, p) }
+    : { abrir: () => publicAnamneseApi.abrir(token), submeter: (p: unknown) => publicAnamneseApi.submeter(token, p) }
+  // Campo-isca anti-robô: invisível para pessoas; se vier preenchido, o servidor descarta o envio.
+  const [website, setWebsite] = useState('')
   const [etapa, setEtapa] = useState<Etapa>('carregando')
   const [abertura, setAbertura] = useState<AberturaLinkDto | null>(null)
   const [erro, setErro] = useState('')
@@ -102,7 +112,7 @@ export function AnamnesePublicaPage() {
   const prontoRef = useRef(false)
 
   useEffect(() => {
-    publicAnamneseApi.abrir(token)
+    fonte.abrir()
       .then((r) => {
         setAbertura(r.data)
         if (!r.data.valido) {
@@ -110,7 +120,7 @@ export function AnamnesePublicaPage() {
           setErro(r.data.motivo ?? 'Link inválido.')
           return
         }
-        const rasc = lerRascunho(token)
+        const rasc = lerRascunho(chave)
         if (rasc && rascunhoTemConteudo(rasc)) {
           setProcId(rasc.procId)
           setOutro(rasc.outro)
@@ -129,21 +139,21 @@ export function AnamnesePublicaPage() {
         prontoRef.current = true // libera o autosave só depois de tentar restaurar
       })
       .catch((e) => { setEtapa('invalido'); setErro(mensagemErro(e, 'Link inválido ou expirado.')) })
-  }, [token])
+  }, [chave])
 
   // Persiste o preenchimento com debounce (~600ms) enquanto a paciente digita.
   useEffect(() => {
     if (!prontoRef.current) return
     if (etapa !== 'procedimento' && etapa !== 'formulario') return
     const id = setTimeout(() => {
-      const ok = salvarRascunho(token, {
+      const ok = salvarRascunho(chave, {
         procId, outro, outroTexto, dados, peso, altura, motivo, respostas, aceite,
         etapa: etapa as EtapaRascunho, ts: Date.now(),
       })
       if (ok) setSalvoEm(Date.now())
     }, 600)
     return () => clearTimeout(id)
-  }, [token, etapa, procId, outro, outroTexto, dados, peso, altura, motivo, respostas, aceite])
+  }, [chave, etapa, procId, outro, outroTexto, dados, peso, altura, motivo, respostas, aceite])
 
   const setResp = (chave: keyof RespostasAnamnese, valor: unknown) => setRespostas((r) => ({ ...r, [chave]: valor }))
 
@@ -162,6 +172,7 @@ export function AnamnesePublicaPage() {
     setEnviando(true)
     try {
       const payload = {
+        website: website || null,
         procedimentoInteresseId: outro ? null : procId,
         procedimentoInteresseTexto: outro ? outroTexto.trim() : null,
         paciente: {
@@ -181,13 +192,13 @@ export function AnamnesePublicaPage() {
           respostas,
         },
       }
-      const res = await publicAnamneseApi.submeter(token, payload)
-      limparRascunho(token) // enviado com sucesso — rascunho não é mais necessário
+      const res = await fonte.submeter(payload)
+      limparRascunho(chave) // enviado com sucesso — rascunho não é mais necessário
       setResultado(res.data)
       setEtapa('concluido')
       window.scrollTo(0, 0)
     } catch (e) {
-      setErro(mensagemErro(e, 'Não foi possível enviar. O link pode ter expirado ou já ter sido usado.'))
+      setErro(mensagemErro(e, codigo ? 'Não foi possível enviar. Tente de novo em instantes.' : 'Não foi possível enviar. O link pode ter expirado ou já ter sido usado.'))
     } finally {
       setEnviando(false)
     }
@@ -206,6 +217,11 @@ export function AnamnesePublicaPage() {
     <div className="intake">
       <div className="intake-container">
         {Marca}
+        <input
+          type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true"
+          value={website} onChange={(e) => setWebsite(e.target.value)}
+          style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }}
+        />
 
         {etapa !== 'invalido' && etapa !== 'concluido' && (
           <div className="intake-steps">

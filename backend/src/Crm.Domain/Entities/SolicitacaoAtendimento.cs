@@ -26,6 +26,15 @@ public class SolicitacaoAtendimento : BaseEntity
 
     public DateTime DataEnvio { get; set; } = DateTime.UtcNow;
 
+    /// <summary>
+    /// De onde veio a solicitação (ex.: "instagram", "anuncio", "qrcode", "equipe").
+    /// Link da equipe grava "equipe"; o link fixo grava o ?origem= da URL ou "direto".
+    /// </summary>
+    public string? Origem { get; set; }
+
+    /// <summary>True quando chegou pelo link fixo (público) da clínica, não por um link enviado pela equipe.</summary>
+    public bool ViaLinkPublico { get; set; }
+
     public StatusSolicitacao Status { get; set; } = StatusSolicitacao.Recebida;
 
     /// <summary>Obrigatório quando Status = Recusada.</summary>

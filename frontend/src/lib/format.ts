@@ -64,6 +64,31 @@ export function linkWhatsApp(telefone: string | null | undefined, mensagem: stri
   return `https://wa.me/${comDdi}?text=${encodeURIComponent(mensagem)}`
 }
 
+const ROTULOS_ORIGEM: Record<string, string> = {
+  instagram: 'Instagram',
+  anuncio: 'Anúncio',
+  qrcode: 'QR code',
+  whatsapp: 'WhatsApp',
+  direto: 'Link fixo',
+  equipe: 'Link da equipe',
+}
+
+/** Nome amigável da origem de um lead (instagram → Instagram). Origens livres aparecem como vieram. */
+export function rotuloOrigem(origem: string | null | undefined): string {
+  if (!origem) return ROTULOS_ORIGEM.equipe
+  return ROTULOS_ORIGEM[origem] ?? origem
+}
+
+/** Mensagem de lembrete de consulta para abrir no WhatsApp (envio manual, em um clique). */
+export function mensagemLembrete(nomePaciente: string, procedimento: string, inicioIso: string): string {
+  const primeiroNome = nomePaciente.trim().split(/\s+/)[0] ?? ''
+  const d = new Date(inicioIso)
+  const dia = d.toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: '2-digit' })
+  const hora = d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })
+  return `Olá, ${primeiroNome}! Passando para lembrar do seu horário de ${procedimento} na ${dia}, às ${hora}. ` +
+    'Você confirma sua presença? Se precisar remarcar, é só responder esta mensagem.'
+}
+
 export function iniciais(nome: string): string {
   const partes = nome.trim().split(/\s+/)
   const primeira = partes[0]?.[0] ?? ''

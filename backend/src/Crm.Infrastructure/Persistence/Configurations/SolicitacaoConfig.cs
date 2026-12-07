@@ -13,6 +13,7 @@ public class SolicitacaoConfig : IEntityTypeConfiguration<SolicitacaoAtendimento
         b.Property(x => x.Status).HasConversion<int>();
         b.Property(x => x.ProcedimentoInteresseTexto).HasMaxLength(200);
         b.Property(x => x.MotivoRecusa).HasMaxLength(1000);
+        b.Property(x => x.Origem).HasMaxLength(40);
 
         b.HasOne(x => x.Paciente)
             .WithMany(p => p.Solicitacoes)
@@ -40,5 +41,6 @@ public class SolicitacaoConfig : IEntityTypeConfiguration<SolicitacaoAtendimento
             .OnDelete(DeleteBehavior.SetNull);
 
         b.HasIndex(x => new { x.ClinicaId, x.Status });
+        b.HasIndex(x => new { x.ClinicaId, x.DataEnvio });
     }
 }

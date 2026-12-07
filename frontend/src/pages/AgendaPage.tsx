@@ -5,7 +5,7 @@ import { useToast } from '../components/Toast'
 import { Badge, Card, EmptyState, Field, PageHeader } from '../components/ui'
 import { Modal } from '../components/Modal'
 import { Spinner } from '../components/Spinner'
-import { formatarData, formatarHora, formatarMoeda, localParaUtcIso } from '../lib/format'
+import { formatarData, formatarHora, formatarMoeda, linkWhatsApp, localParaUtcIso, mensagemLembrete } from '../lib/format'
 import type { AgendamentoDto, PacienteListItem, ProcedimentoDto, ProfissionalListItem, StatusAgendamento } from '../api/types'
 
 function inicioDoDia(d: Date) { return new Date(d.getFullYear(), d.getMonth(), d.getDate(), 0, 0, 0) }
@@ -101,6 +101,16 @@ export function AgendaPage() {
                     </td>
                     <td className="text-right">
                       <div className="row" style={{ justifyContent: 'flex-end', gap: 6 }}>
+                        {a.status === 'Agendado' && a.pacienteTelefone && (
+                          <a
+                            className="btn btn-success btn-sm"
+                            href={linkWhatsApp(a.pacienteTelefone, mensagemLembrete(a.pacienteNome, a.procedimentoNome, a.inicio))}
+                            target="_blank" rel="noreferrer"
+                            title="Abre o WhatsApp com a mensagem de lembrete pronta"
+                          >
+                            Lembrete
+                          </a>
+                        )}
                         <button className="btn btn-ghost btn-sm" onClick={() => setValorDe(a)}>Valor</button>
                         {a.status === 'Agendado' && <button className="btn btn-soft btn-sm" onClick={() => setStatusDe(a)}>Status</button>}
                       </div>

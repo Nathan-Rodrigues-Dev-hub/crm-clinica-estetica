@@ -178,17 +178,27 @@ namespace Crm.Infrastructure.Persistence.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
+                    b.Property<string>("CodigoPublico")
+                        .HasMaxLength(40)
+                        .HasColumnType("character varying(40)");
+
                     b.Property<DateTime>("CriadoEm")
                         .HasColumnType("timestamp with time zone");
 
                     b.Property<int>("LimiteProfissionais")
                         .HasColumnType("integer");
 
+                    b.Property<bool>("LinkPublicoAtivo")
+                        .HasColumnType("boolean");
+
                     b.Property<string>("Nome")
                         .IsRequired()
                         .HasColumnType("text");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("CodigoPublico")
+                        .IsUnique();
 
                     b.ToTable("Clinicas");
                 });
@@ -427,6 +437,10 @@ namespace Crm.Infrastructure.Persistence.Migrations
                         .HasMaxLength(1000)
                         .HasColumnType("character varying(1000)");
 
+                    b.Property<string>("Origem")
+                        .HasMaxLength(40)
+                        .HasColumnType("character varying(40)");
+
                     b.Property<Guid>("PacienteId")
                         .HasColumnType("uuid");
 
@@ -443,6 +457,9 @@ namespace Crm.Infrastructure.Persistence.Migrations
                     b.Property<Guid?>("UsuarioTriagemId")
                         .HasColumnType("uuid");
 
+                    b.Property<bool>("ViaLinkPublico")
+                        .HasColumnType("boolean");
+
                     b.HasKey("Id");
 
                     b.HasIndex("AgendamentoId");
@@ -454,6 +471,8 @@ namespace Crm.Infrastructure.Persistence.Migrations
                     b.HasIndex("ProcedimentoInteresseId");
 
                     b.HasIndex("UsuarioTriagemId");
+
+                    b.HasIndex("ClinicaId", "DataEnvio");
 
                     b.HasIndex("ClinicaId", "Status");
 

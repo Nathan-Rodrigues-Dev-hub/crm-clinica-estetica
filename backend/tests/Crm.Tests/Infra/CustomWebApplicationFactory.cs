@@ -35,6 +35,7 @@ public class CustomWebApplicationFactory : WebApplicationFactory<Program>, IAsyn
     {
         builder.UseEnvironment("Development");
         builder.UseSetting("Seed:Procedimentos", "false"); // catálogo controlado pelos testes
+        builder.UseSetting("RateLimit:IntakePorMinuto", "1000"); // todos os testes saem do mesmo "IP"
 
         builder.ConfigureServices(services =>
         {

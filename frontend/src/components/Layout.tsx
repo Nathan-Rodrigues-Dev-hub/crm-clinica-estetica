@@ -18,6 +18,7 @@ const MENU: ItemMenu[] = [
   { para: '/agenda', rotulo: 'Agenda', icone: '📅' },
   { para: '/pacientes', rotulo: 'Pacientes', icone: '👤' },
   { para: '/catalogo', rotulo: 'Catálogo', icone: '✦' },
+  { para: '/divulgacao', rotulo: 'Divulgação', icone: '📣' },
   { para: '/equipe', rotulo: 'Equipe', icone: '👥', papeis: ['Admin', 'SuperAdmin'] },
 ]
 

@@ -12,6 +12,8 @@ import type {
   DuplicidadeResponse,
   IntakeResultado,
   LinkGeradoDto,
+  LinkPublicoDto,
+  RelatorioOrigensDto,
   MidiaDto,
   PacienteDto,
   PacienteListItem,
@@ -87,6 +89,25 @@ export const publicAnamneseApi = {
   abrir: (token: string) => api.get<AberturaLinkDto>(`/api/public/anamnese/${token}`),
   submeter: (token: string, payload: unknown) =>
     api.post<IntakeResultado>(`/api/public/anamnese/${token}`, payload),
+}
+
+// ---- Link fixo da clínica (sem login): bio do Instagram, QR code, anúncio ----
+export const publicClinicaApi = {
+  abrir: (codigo: string) => api.get<AberturaLinkDto>(`/api/public/clinica/${encodeURIComponent(codigo)}`),
+  submeter: (codigo: string, origem: string, payload: unknown) =>
+    api.post<IntakeResultado>(`/api/public/clinica/${encodeURIComponent(codigo)}`, payload, {
+      params: { origem: origem || undefined },
+    }),
+}
+
+export const clinicaApi = {
+  linkPublico: () => api.get<LinkPublicoDto>('/api/clinica/link-publico'),
+  configurarLinkPublico: (codigo: string, ativo: boolean) =>
+    api.put<LinkPublicoDto>('/api/clinica/link-publico', { codigo, ativo }),
+}
+
+export const relatoriosApi = {
+  origens: (de?: string, ate?: string) => api.get<RelatorioOrigensDto>('/api/relatorios/origens', { params: { de, ate } }),
 }
 
 // ---- Triagem ----
