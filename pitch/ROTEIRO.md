@@ -23,7 +23,7 @@ Deck completo de 8 slides: https://claude.ai/artifact/58xKi1z1QzQWtXwSK8ejf1 (as
 
 | O que mostrar | Número |
 |---|---|
-| Investimento para lançar | R$ 20.000 (R$ 12 mil dev multi-clínica · R$ 6 mil marketing nas redes sociais · R$ 2 mil contrato/LGPD) |
+| Investimento para lançar | R$ 20.000: R$ 8 mil multi-clínica (#30) · R$ 4 mil anamnese por procedimento (#54) · R$ 6 mil marketing nas redes sociais · R$ 2 mil contrato/LGPD. O que já está pronto (link na bio, triagem, agenda, lembrete, painel de origens, LGPD) não entra na conta |
 | Preço de venda | R$ 120 por profissional/mês (ticket médio R$ 480 com 4 vagas) |
 | Meta de clientes | 30 clínicas em 12 meses (2,5 novas/mês) |
 | Receita prevista | R$ 93.600 no primeiro ano (R$ 14,4 mil/mês recorrente no mês 12) |
@@ -49,4 +49,4 @@ Lucro do ano 1 = 93.600 − 18.000 = R$ 75.600.
 
 ## Prints (sistema rodando localmente, dados fictícios, com a marca Essenza)
 
-`prints/01-login.png` · `02-painel.png` · `03-triagem-fila.png` · `04-triagem-detalhe.png` · `05-agenda.png` · `06-pacientes.png` · `07-paciente-ficha.png` · `08-catalogo.png` · `09-equipe.png` · `10-anamnese-celular.png` · `11-anamnese-celular-completa.png`
+`prints/01-login.png` · `12-divulgacao.png` · `13-triagem-origem.png` · `14-agenda-lembrete.png` · `15-link-bio-celular.png` · `02-painel.png` · `03-triagem-fila.png` · `04-triagem-detalhe.png` · `05-agenda.png` · `06-pacientes.png` · `07-paciente-ficha.png` · `08-catalogo.png` · `09-equipe.png` · `10-anamnese-celular.png` · `11-anamnese-celular-completa.png`
