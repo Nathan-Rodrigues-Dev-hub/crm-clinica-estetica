@@ -2,7 +2,9 @@
 
 Apresentação: Nathan Rodrigues
 
-Deck: https://claude.ai/artifact/58xKi1z1QzQWtXwSK8ejf1 (as falas abaixo também estão nas notas do apresentador de cada slide)
+Deck de 5 slides (visão executiva): https://claude.ai/artifact/XwqrDN8hW2ETGvdNSFrJo7
+
+Deck completo de 8 slides: https://claude.ai/artifact/58xKi1z1QzQWtXwSK8ejf1 (as falas também estão nas notas do apresentador de cada slide)
 
 ## Roteiro de 5 minutos (1 minuto por bloco)
 
