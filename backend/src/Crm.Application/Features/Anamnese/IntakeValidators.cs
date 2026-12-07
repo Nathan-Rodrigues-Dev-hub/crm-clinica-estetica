@@ -15,6 +15,9 @@ public class IntakeRequestValidator : AbstractValidator<IntakeRequest>
         RuleFor(x => x.Anamnese.AceiteDeclaracao).Equal(true)
             .WithMessage("É necessário aceitar a declaração de veracidade.")
             .When(x => x.Anamnese is not null);
+        RuleFor(x => x.Anamnese.ConsentimentoDadosSaude).Equal(true)
+            .WithMessage("É necessário autorizar o uso dos seus dados de saúde (LGPD).")
+            .When(x => x.Anamnese is not null);
         RuleFor(x => x.Anamnese.Peso).InclusiveBetween(1m, 500m).When(x => x.Anamnese?.Peso is not null)
             .WithMessage("Peso deve estar entre 1 e 500 kg.");
         RuleFor(x => x.Anamnese.Altura).InclusiveBetween(0.5m, 2.5m).When(x => x.Anamnese?.Altura is not null)

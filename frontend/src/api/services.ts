@@ -1,5 +1,7 @@
 import { api } from './client'
 import type {
+  AcessoPacienteDto,
+  AnonimizacaoResultado,
   AberturaLinkDto,
   AgendamentoDto,
   AnamneseDetalhe,
@@ -148,4 +150,12 @@ export const midiasApi = {
   conteudo: (id: string) => api.get<Blob>(`/api/midias/${id}/conteudo`, { responseType: 'blob' }),
   renomear: (id: string, nomeArquivo: string) => api.patch<MidiaDto>(`/api/midias/${id}`, { nomeArquivo }),
   remover: (id: string) => api.delete(`/api/midias/${id}`),
+}
+
+// ---- LGPD (Admin) ----
+export const lgpdApi = {
+  acessos: (pacienteId: string) => api.get<AcessoPacienteDto[]>(`/api/lgpd/pacientes/${pacienteId}/acessos`),
+  exportar: (pacienteId: string) => api.get<unknown>(`/api/lgpd/pacientes/${pacienteId}/exportar`),
+  anonimizar: (pacienteId: string, motivo: string) =>
+    api.post<AnonimizacaoResultado>(`/api/lgpd/pacientes/${pacienteId}/anonimizar`, { motivo }),
 }

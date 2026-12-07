@@ -148,6 +148,8 @@ public class IntakeService
             return Result.Falha<IntakeResultado>("Informe o nome do paciente.");
         if (req.Anamnese is null || !req.Anamnese.AceiteDeclaracao)
             return Result.Falha<IntakeResultado>("É necessário aceitar a declaração de veracidade.");
+        if (!req.Anamnese.ConsentimentoDadosSaude)
+            return Result.Falha<IntakeResultado>("É necessário autorizar o uso dos seus dados de saúde (LGPD).");
         if (req.ProcedimentoInteresseId is null && string.IsNullOrWhiteSpace(req.ProcedimentoInteresseTexto))
             return Result.Falha<IntakeResultado>("Informe o procedimento de interesse.");
 
@@ -220,6 +222,9 @@ public class IntakeService
             MotivoEstetico = req.Anamnese.MotivoEstetico,
             AceiteDeclaracao = true,
             DataHoraAceite = _clock.UtcNow,
+            ConsentimentoDadosSaude = true,
+            DataHoraConsentimento = _clock.UtcNow,
+            VersaoTermo = TermoLgpd.VersaoAtual,
             Respostas = req.Anamnese.Respostas ?? new RespostasAnamnese()
         };
         anamnese.RecalcularImc();

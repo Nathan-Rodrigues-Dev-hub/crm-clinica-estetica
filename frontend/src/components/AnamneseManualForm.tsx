@@ -28,12 +28,13 @@ export function AnamneseManualForm({ pacienteId, aberto, onFechar, onCriada }: {
   const [motivo, setMotivo] = useState('')
   const [respostas, setRespostas] = useState<RespostasAnamnese>({})
   const [aceite, setAceite] = useState(false)
+  const [consentimento, setConsentimento] = useState(false)
   const [enviando, setEnviando] = useState(false)
 
   const setResp = (chave: keyof RespostasAnamnese, valor: unknown) => setRespostas((r) => ({ ...r, [chave]: valor }))
 
   const limpar = () => {
-    setData(HOJE()); setPeso(''); setAltura(''); setPressao(''); setMotivo(''); setRespostas({}); setAceite(false)
+    setData(HOJE()); setPeso(''); setAltura(''); setPressao(''); setMotivo(''); setRespostas({}); setAceite(false); setConsentimento(false)
   }
 
   const fechar = () => { limpar(); onFechar() }
@@ -48,6 +49,7 @@ export function AnamneseManualForm({ pacienteId, aberto, onFechar, onCriada }: {
         pressaoArterial: pressao.trim() || null,
         motivoEstetico: motivo.trim() || null,
         aceiteDeclaracao: aceite,
+        consentimentoDadosSaude: consentimento,
         respostas,
       })
       toast.sucesso('Anamnese registrada.')
@@ -105,6 +107,10 @@ export function AnamneseManualForm({ pacienteId, aberto, onFechar, onCriada }: {
       <label className="checkbox" style={{ marginTop: 8 }}>
         <input type="checkbox" checked={aceite} onChange={(e) => setAceite(e.target.checked)} />
         <span>A declaração de veracidade foi assinada na ficha em papel.</span>
+      </label>
+      <label className="checkbox" style={{ marginTop: 8 }}>
+        <input type="checkbox" checked={consentimento} onChange={(e) => setConsentimento(e.target.checked)} />
+        <span>A paciente assinou o consentimento de uso dos dados de saúde (LGPD).</span>
       </label>
 
       <div className="row" style={{ marginTop: 18, justifyContent: 'flex-end' }}>

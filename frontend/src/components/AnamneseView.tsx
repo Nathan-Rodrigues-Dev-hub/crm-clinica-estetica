@@ -72,7 +72,12 @@ export function AnamneseView({ a }: { a: AnamneseDetalhe }) {
       </div>
 
       <p className="muted" style={{ marginTop: 16, fontSize: 13 }}>
-        {a.aceiteDeclaracao ? '✓ Declaração de veracidade aceita' : 'Declaração não aceita'} · Preenchida em {formatarDataHora(a.dataPreenchimento)}
+        {a.aceiteDeclaracao ? '✓ Declaração de veracidade aceita' : 'Declaração não aceita'}
+        {' · '}
+        {a.consentimentoDadosSaude
+          ? `✓ Consentimento LGPD em ${formatarDataHora(a.dataHoraConsentimento)}`
+          : 'Sem consentimento LGPD registrado'}
+        {' · '}Preenchida em {formatarDataHora(a.dataPreenchimento)}
       </p>
     </div>
   )

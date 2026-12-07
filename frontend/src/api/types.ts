@@ -172,6 +172,8 @@ export interface AnamneseDetalhe {
   motivoEstetico: string | null
   aceiteDeclaracao: boolean
   respostas: RespostasAnamnese
+  consentimentoDadosSaude: boolean
+  dataHoraConsentimento: string | null
 }
 
 export interface CriarAnamneseManualRequest {
@@ -182,6 +184,7 @@ export interface CriarAnamneseManualRequest {
   motivoEstetico?: string | null
   aceiteDeclaracao: boolean
   respostas: RespostasAnamnese
+  consentimentoDadosSaude?: boolean
 }
 
 export interface SolicitacaoDetalhe {
@@ -312,4 +315,19 @@ export interface RelatorioOrigensDto {
   total: number
   agendadas: number
   origens: OrigemResumo[]
+}
+
+// ---- LGPD ----
+export interface AcessoPacienteDto {
+  dataHora: string
+  acao: string
+  usuario: string | null
+  detalhe: string | null
+}
+
+export interface AnonimizacaoResultado {
+  pacienteId: string
+  midiasRemovidas: number
+  anamnesesAfetadas: number
+  quando: string
 }

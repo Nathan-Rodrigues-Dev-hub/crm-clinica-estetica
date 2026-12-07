@@ -11,9 +11,11 @@ public class MidiaService
     private readonly ICurrentUser _user;
     private readonly IFileStorage _storage;
     private readonly IClock _clock;
+    private readonly IAuditLogger _audit;
 
-    public MidiaService(IAppDbContext db, ICurrentUser user, IFileStorage storage, IClock clock)
+    public MidiaService(IAppDbContext db, ICurrentUser user, IFileStorage storage, IClock clock, IAuditLogger audit)
     {
+        _audit = audit;
         _db = db;
         _user = user;
         _storage = storage;
@@ -60,6 +62,9 @@ public class MidiaService
             .Where(m => m.PacienteId == pacienteId && m.ClinicaId == _user.ClinicaId)
             .OrderByDescending(m => m.Data)
             .ToListAsync(ct);
+        if (itens.Count > 0)
+            await _audit.RegistrarAsync(AcoesAuditoria.AcessoFotos, "Paciente", pacienteId,
+                $"{itens.Count} foto(s)", ct);
         return Result.Ok(itens.Select(Map).ToList());
     }
 

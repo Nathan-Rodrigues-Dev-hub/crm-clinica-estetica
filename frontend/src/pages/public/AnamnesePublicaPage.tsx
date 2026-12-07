@@ -103,6 +103,8 @@ export function AnamnesePublicaPage() {
   const [motivo, setMotivo] = useState('')
   const [respostas, setRespostas] = useState<RespostasAnamnese>({})
   const [aceite, setAceite] = useState(false)
+  // Consentimento LGPD: de propósito NÃO vai para o rascunho — precisa ser marcado na hora do envio.
+  const [consentimento, setConsentimento] = useState(false)
   const [enviando, setEnviando] = useState(false)
   const [resultado, setResultado] = useState<IntakeResultado | null>(null)
 
@@ -168,6 +170,7 @@ export function AnamnesePublicaPage() {
   const enviar = async () => {
     if (!dados.nome.trim()) { setErro('Informe seu nome.'); return }
     if (!aceite) { setErro('É necessário aceitar a declaração de veracidade.'); return }
+    if (!consentimento) { setErro('Para enviar, autorize o uso dos seus dados de saúde pela clínica.'); return }
     setErro('')
     setEnviando(true)
     try {
@@ -189,6 +192,7 @@ export function AnamnesePublicaPage() {
           altura: altura ? Number(altura) : null,
           motivoEstetico: motivo.trim() || null,
           aceiteDeclaracao: aceite,
+          consentimentoDadosSaude: consentimento,
           respostas,
         },
       }
@@ -333,6 +337,15 @@ export function AnamnesePublicaPage() {
               <label className="checkbox" style={{ marginTop: 8 }}>
                 <input type="checkbox" checked={aceite} onChange={(e) => setAceite(e.target.checked)} />
                 <span>Declaro que as informações acima são verdadeiras.</span>
+              </label>
+
+              <label className="checkbox consentimento" style={{ marginTop: 8 }}>
+                <input type="checkbox" checked={consentimento} onChange={(e) => setConsentimento(e.target.checked)} />
+                <span>
+                  Autorizo a clínica a usar meus dados pessoais e de saúde desta ficha para avaliar e realizar
+                  o atendimento, conforme a <a href="/privacidade" target="_blank" rel="noopener">política de privacidade</a>.
+                  Posso pedir acesso, correção ou exclusão dos meus dados a qualquer momento.
+                </span>
               </label>
 
               <div className="row" style={{ marginTop: 18, justifyContent: 'space-between' }}>

@@ -13,9 +13,11 @@ public class TriagemService
     private readonly ICurrentUser _user;
     private readonly IClock _clock;
     private readonly AgendaService _agenda;
+    private readonly IAuditLogger _audit;
 
-    public TriagemService(IAppDbContext db, ICurrentUser user, IClock clock, AgendaService agenda)
+    public TriagemService(IAppDbContext db, ICurrentUser user, IClock clock, AgendaService agenda, IAuditLogger audit)
     {
+        _audit = audit;
         _db = db;
         _user = user;
         _clock = clock;
@@ -58,7 +60,12 @@ public class TriagemService
             s.ProcedimentoInteresse?.Nome ?? s.ProcedimentoInteresseTexto ?? "—",
             s.Status, s.DataEnvio, s.MotivoRecusa, s.AgendamentoId,
             new AnamneseDetalhe(a.Id, a.DataPreenchimento, a.Peso, a.Altura, a.Imc,
-                a.PressaoArterial, a.MotivoEstetico, a.AceiteDeclaracao, a.Respostas));
+                a.PressaoArterial, a.MotivoEstetico, a.AceiteDeclaracao, a.Respostas,
+                a.ConsentimentoDadosSaude, a.DataHoraConsentimento));
+
+        // RF36 — trilha de quem abriu a anamnese (registrada no paciente para o histórico dele).
+        await _audit.RegistrarAsync(AcoesAuditoria.AcessoAnamnese, "Paciente", s.PacienteId,
+            "Triagem", ct);
 
         return Result.Ok(dto);
     }

@@ -38,7 +38,7 @@ public class LinkPublicoTests
         procedimentoInteresseId = procId,
         procedimentoInteresseTexto = (string?)null,
         paciente = new { nome, cpf, telefone = "11977776666", dataNascimento = "1994-02-03", sexo = "F" },
-        anamnese = new { peso = 60m, altura = 1.65m, motivoEstetico = "Vi no Instagram", aceiteDeclaracao = true, respostas = new { gestante = false } },
+        anamnese = new { peso = 60m, altura = 1.65m, motivoEstetico = "Vi no Instagram", aceiteDeclaracao = true, consentimentoDadosSaude = true, respostas = new { gestante = false } },
         website
     };
 

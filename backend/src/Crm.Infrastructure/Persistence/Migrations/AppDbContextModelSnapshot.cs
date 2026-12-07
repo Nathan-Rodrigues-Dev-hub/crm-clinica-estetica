@@ -94,10 +94,16 @@ namespace Crm.Infrastructure.Persistence.Migrations
                     b.Property<Guid>("ClinicaId")
                         .HasColumnType("uuid");
 
+                    b.Property<bool>("ConsentimentoDadosSaude")
+                        .HasColumnType("boolean");
+
                     b.Property<DateTime>("CriadoEm")
                         .HasColumnType("timestamp with time zone");
 
                     b.Property<DateTime?>("DataHoraAceite")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("DataHoraConsentimento")
                         .HasColumnType("timestamp with time zone");
 
                     b.Property<DateTime>("DataPreenchimento")
@@ -121,6 +127,9 @@ namespace Crm.Infrastructure.Persistence.Migrations
                     b.Property<string>("PressaoArterial")
                         .HasMaxLength(20)
                         .HasColumnType("character varying(20)");
+
+                    b.Property<string>("VersaoTermo")
+                        .HasColumnType("text");
 
                     b.HasKey("Id");
 
