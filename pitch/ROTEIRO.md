@@ -6,18 +6,21 @@ Deck de 5 slides (visão executiva): https://claude.ai/artifact/XwqrDN8hW2ETGvdN
 
 Deck completo de 8 slides: https://claude.ai/artifact/58xKi1z1QzQWtXwSK8ejf1 (as falas também estão nas notas do apresentador de cada slide)
 
-## Roteiro de 5 minutos (1 minuto por bloco)
+## Ideia principal
 
-| Tempo | Slide | Fala |
-|---|---|---|
-| 0:00 | Capa | "Toda clínica de estética recebe o interesse da cliente pelo WhatsApp e depois se perde em papel, print e planilha. Eu trouxe o Essenza, um CRM feito para clínica de estética, e que já está pronto." |
-| 0:10 → 1:00 | **Produto** | A dor (WhatsApp + ficha em papel + dado de saúde sem LGPD). A solução: link de anamnese sem login → fila de triagem → agendar ou recusar com motivo. R$ 120 por profissional/mês. |
-| (rápido) | Demo | Não é protótipo: sistema pronto, com testes automatizados, deploy com HTTPS e controle por papel (recepção não vê dado clínico). |
-| 1:00 → 2:00 | **Cliente** | Brasil é o 3º mercado de estética do mundo. 236 mil negócios de beleza abertos em 2025 (+18,5%), ~14 mil como ME/EPP: clínica com equipe. Por que nós: anamnese + LGPD de saúde nativas, preço por vaga. |
-| 2:00 → 3:00 | **Ida ao mercado** | Jan: vitrine nas redes (perfil no Instagram e TikTok, vídeo-demo, teste grátis na bio). Jan–Fev: multi-clínica (já especificado na issue #30). Mar: 5 primeiras vindas das redes, com 30 dias grátis. Abr–Dez: 2 a 3 clínicas/mês. |
-| 3:00 → 4:00 | **Canais** | **Canal principal: redes sociais.** Reels de 30 s mostrando a paciente preenchendo a anamnese e a clínica agendando; link de teste grátis na bio; conteúdo sobre LGPD e anamnese digital; anúncio segmentado para donos de clínica e parceria com perfis de harmonização. **Modelo de venda: assinatura.** A clínica paga mensalidade pelo uso, sem instalar nada; a Devex hospeda e atualiza (como no S360). Cadastro sozinha + 30 dias grátis, sem vendedor. Cada ficha do link na bio vai mostrar "feito com Essenza": uma clínica traz a próxima. Reforço: indicação (1 mês grátis), cursos e distribuidores (comissão). |
-| 4:00 → 5:00 | **Retorno** | Ver tabela abaixo. "O investimento volta em 7 meses e o ano fecha com ~R$ 75 mil de lucro." |
-| 4:50 | Pedido | "O produto existe e está pronto. Com R$ 20 mil e as redes sociais como vitrine, a gente chega a 30 clínicas no ano." |
+**"O Essenza já existe: leva a cliente do Instagram à agenda, com a ficha de saúde dentro da LGPD. Com R$ 20 mil e as redes como vitrine, chega a 30 clínicas no ano e devolve o investimento em 7 meses."**
+
+## Roteiro de 5 minutos (deck de 5 slides, 1 minuto cada)
+
+| Tempo | Slide | Ideia do slide | Falas principais |
+|---|---|---|---|
+| 0:00 → 1:00 | **1 · Visão** | O que é e quanto vale | "Toda clínica recebe a cliente pelo Instagram e pelo WhatsApp e depois se perde em papel, print e planilha." · "O Essenza leva do link na bio até a agenda, sem papel." · "R$ 120 por profissional por mês; 30 clínicas no ano; investimento de volta em 7 meses." |
+| 1:00 → 2:00 | **2 · Riscos** | A dor é real e o mercado é grande | "Hoje a clínica corre três riscos: cliente perdida no WhatsApp, ficha de saúde em papel sem LGPD e agenda à mão." · "O Brasil é o 2º país do mundo em procedimentos estéticos: 3,2 milhões por ano (ISAPS, set/2026)." · "Em 2025 abriram 236 mil negócios de beleza; uns 14 mil já são clínica com equipe: esse é o nosso cliente." |
+| 2:00 → 3:00 | **3 · Pronto** | Não é ideia, está funcionando | "A cliente clica na bio, escolhe o procedimento e preenche a anamnese no celular, sem login." · "A clínica vê de onde veio cada cliente e decide agendar ou recusar com motivo." · "Vira horário sem choque e o lembrete sai no WhatsApp em um clique." · "A LGPD já está pronta: consentimento, registro de quem acessou e exclusão." |
+| 3:00 → 4:00 | **4 · Mercado** | Como vende e como escala | "O canal são as redes, porque é lá que a dona de clínica vive: reels de 30 s, anúncio segmentado e parceria com perfis de harmonização." · "É assinatura: a clínica paga pelo uso, não instala nada; a Devex hospeda, como no S360." · "Cadastro sozinha e 30 dias grátis; cada ficha vai mostrar 'feito com Essenza': uma clínica traz a próxima." |
+| 4:00 → 5:00 | **5 · Retorno** | O pedido e a conta | "O que vocês viram não entra na conta: os R$ 20 mil pagam o que falta." · "R$ 480 por clínica por mês, 30 clínicas, R$ 93,6 mil no primeiro ano." · **Fecho:** "O produto existe e está pronto. Com R$ 20 mil e as redes como vitrine, a gente chega a 30 clínicas no ano." |
+
+**Se perguntarem "e os dados de 2026?":** o ano ainda não fechou; o consolidado sai em fevereiro de 2027. O dado de 2025 é o último ano fechado (Sebrae, fev/2026). Do ano corrente: a ISAPS publicou em setembro a pesquisa global (Brasil 2º do mundo, 3,2 milhões de procedimentos, 1º em cirurgias); o Sebrae projeta R$ 140 bilhões movimentados pelo setor de beleza em 2026; e a Clinicorp mediu +27,3% em procedimentos estéticos de janeiro a agosto de 2026 (é empresa de software para clínicas, então use como sinal, não como dado do setor). Cuidado: o +18,5% é abertura de empresas, não crescimento do setor; o Sebrae mostra estabelecimentos +1,2% e faturamento +11,2% de 2024 para 2025.
 
 ## Os números (slide "O retorno" do PDF da Confra)
 
@@ -63,7 +66,10 @@ Lucro do ano 1 = 93.600 − 18.000 = R$ 75.600.
 ## Fontes
 
 - Sebrae, abertura de negócios de beleza em 2025: https://agenciasebrae.com.br/cultura-empreendedora/a-cada-hora-27-negocios-de-beleza-sao-abertos-no-pais-crescimento-foi-de-185-em-2025/
-- Mordor Intelligence via Paraíba Business (Brasil 3º mercado de estética): https://paraibabusiness.com.br/mercado-de-estetica-deve-atingir-us-416-bil
+- ISAPS, Global Survey 2025 (publicada em 29/09/2026; Brasil 2º do mundo, 3,2 milhões de procedimentos, 1º em cirurgias): https://www.isaps.org/discover/about-isaps/global-statistics/global-survey-2025-full-report-and-press-releases/
+- Sebrae RN, Negócios de estética e beleza 2026 (R$ 140 bilhões em 2026): https://blog.rn.sebrae.com.br/negocios-estetica-beleza-2026-oportunidades-brasil/
+- Comunidade Sebrae PR (estabelecimentos +1,2%, faturamento +11,2%): https://sebraepr.com.br/comunidade/artigo/o-crescimento-surpreendente-do-mercado-de-beleza-no-brasil
+- Clinicorp via imprensa (+27,3% em procedimentos, jan–ago/2026; fonte de concorrente): https://portaldosfamosos.com.br/2026/09/01/faturamento-com-estetica-em-clinicas-odontologicas-cresce-366/
 - Preços Trinks (via Hackceleration): https://hackceleration.com/pt/labs/melhor/agenda-online-para-salao-de-beleza
 
 ## Prints (sistema rodando localmente, dados fictícios, com a marca Essenza)
