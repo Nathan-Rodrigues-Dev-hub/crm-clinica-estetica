@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import QRCode from 'qrcode'
 import { Modal } from './Modal'
 import { Field } from './ui'
 import { anamneseApi, pacientesApi } from '../api/services'
@@ -7,13 +8,15 @@ import { useToast } from './Toast'
 import { linkWhatsApp } from '../lib/format'
 import type { LinkGeradoDto, PacienteListItem } from '../api/types'
 
-/** Gera um link tokenizado de anamnese e oferece copiar / abrir no WhatsApp. */
+/** Gera um link tokenizado de anamnese e oferece copiar / abrir no WhatsApp / QR code. */
 export function GerarLinkModal({ aberto, onFechar }: { aberto: boolean; onFechar: () => void }) {
   const toast = useToast()
   const [telefone, setTelefone] = useState('')
   const [validade, setValidade] = useState(48)
   const [gerando, setGerando] = useState(false)
   const [link, setLink] = useState<LinkGeradoDto | null>(null)
+  const [qr, setQr] = useState<string | null>(null)
+  const [mostrarQr, setMostrarQr] = useState(false)
 
   const [pacienteJaExiste, setPacienteJaExiste] = useState(false)
   const [buscaPaciente, setBuscaPaciente] = useState('')
@@ -65,6 +68,14 @@ export function GerarLinkModal({ aberto, onFechar }: { aberto: boolean; onFechar
   }
 
   const urlCompleta = link ? `${location.origin}/anamnese/${link.token}` : ''
+
+  // QR code para a paciente escanear da tela (na recepção ou numa apresentação).
+  useEffect(() => {
+    if (!urlCompleta) { setQr(null); setMostrarQr(false); return }
+    QRCode.toDataURL(urlCompleta, { width: 480, margin: 1, color: { dark: '#2b2620', light: '#ffffff' } })
+      .then(setQr)
+      .catch(() => setQr(null))
+  }, [urlCompleta])
 
   const copiar = async () => {
     await navigator.clipboard.writeText(urlCompleta)
@@ -148,7 +159,18 @@ export function GerarLinkModal({ aberto, onFechar }: { aberto: boolean; onFechar
               Abrir no WhatsApp
             </a>
             <a className="btn btn-ghost" href={urlCompleta} target="_blank" rel="noreferrer">Abrir link</a>
+            {qr && (
+              <button className="btn btn-ghost" onClick={() => setMostrarQr((v) => !v)}>
+                {mostrarQr ? 'Ocultar QR code' : 'QR code'}
+              </button>
+            )}
           </div>
+          {mostrarQr && qr && (
+            <div className="qr-box">
+              <img src={qr} alt="QR code do link de anamnese" width={240} height={240} />
+              <small className="muted">A paciente aponta a câmera do celular e preenche ali mesmo. O link é de uso único.</small>
+            </div>
+          )}
           <hr className="divider" />
           <button className="btn btn-ghost btn-block" onClick={() => { setLink(null); setPacienteJaExiste(false); setPacienteSelecionado(null) }}>Gerar outro</button>
         </>

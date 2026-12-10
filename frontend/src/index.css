@@ -285,6 +285,10 @@ table.data tbody tr:last-child td { border-bottom: none; }
 .login-demo-conta small { color: var(--muted); font-size: 11.5px; font-weight: 400; line-height: 1.3; }
 @media (max-width: 520px) { .login-demo-contas { grid-template-columns: 1fr; } }
 
+/* QR code do link de anamnese (GerarLinkModal). */
+.qr-box { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 16px; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: #fff; text-align: center; }
+.qr-box img { width: 240px; height: 240px; image-rendering: pixelated; }
+
 /* Faixa do ambiente de demonstração (deploy/docker-compose.demo.yml). */
 .demo-banner { background: var(--warn-bg); color: var(--warn); border-bottom: 1px solid var(--line); font-size: 13px; font-weight: 600; text-align: center; padding: 7px 16px; }
 

@@ -15,7 +15,7 @@ A demo é uma cópia separada do sistema no mesmo VPS, com banco próprio e popu
 **Roteiro sugerido (cerca de 6 min):**
 
 1. **Painel** (Recepção): fila de triagem e agenda de hoje.
-2. **+ Link de anamnese**: gere o link e abra no celular. Preencha como se fosse a paciente.
+2. **+ Link de anamnese → QR code**: alguém da plateia escaneia e preenche no próprio celular, como se fosse a paciente.
 3. **Triagem**: a solicitação acabou de chegar. Abra como Admin ou Profissional, veja a anamnese e o IMC e **agende**. A mensagem com a data sai pronta para o WhatsApp.
 4. **Agenda**: o novo horário aparece, sem colisão com os outros. Marque um atendimento como realizado e informe o valor.
 5. **Paciente**: histórico de anamneses e galeria de mídia. Suba uma foto de "antes" na hora.
