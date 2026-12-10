@@ -2,7 +2,8 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    # main + a branch da demo: o Render só publica a demo depois que este CI passa.
+    branches: [main, claude/clever-davinci-yhqx05]
   pull_request:
 
 jobs:

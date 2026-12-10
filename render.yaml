@@ -15,7 +15,9 @@ services:
     dockerfilePath: ./deploy/Dockerfile.single
     dockerContext: .
     healthCheckPath: /
-    autoDeploy: true
+    # Publica a cada push na branch, mas só depois que o CI do GitHub Actions passar
+    # (testes do backend + build do frontend). Se o CI falhar, a demo continua na versão anterior.
+    autoDeployTrigger: checksPass
     envVars:
       - key: PORT
         value: "8080"
