@@ -5,6 +5,7 @@ import { mensagemErro } from '../../api/client'
 import { Field } from '../../components/ui'
 import { Spinner } from '../../components/Spinner'
 import { PERGUNTAS_ANAMNESE, SimNaoToggle } from '../../lib/anamneseQuestionario'
+import { MARCA_MONOGRAMA, MARCA_NOME } from '../../lib/marca'
 import type { AberturaLinkDto, IntakeResultado, RespostasAnamnese } from '../../api/types'
 
 type Etapa = 'carregando' | 'invalido' | 'procedimento' | 'formulario' | 'concluido'
@@ -195,8 +196,8 @@ export function AnamnesePublicaPage() {
 
   const Marca = (
     <div className="intake-brand">
-      <span className="brand-mark">GA</span>
-      <div><strong style={{ display: 'block', fontFamily: 'var(--font-title)', color: 'var(--plum)' }}>GA Clinic &amp; Academy</strong><small className="muted">Ficha de anamnese</small></div>
+      <span className="brand-mark">{MARCA_MONOGRAMA}</span>
+      <div><strong style={{ display: 'block', fontFamily: 'var(--font-title)', color: 'var(--plum)' }}>{MARCA_NOME}</strong><small className="muted">Ficha de anamnese</small></div>
     </div>
   )
 

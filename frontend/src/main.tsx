@@ -4,6 +4,9 @@ import { BrowserRouter } from 'react-router-dom'
 import { App } from './App'
 import { AuthProvider } from './auth/AuthContext'
 import { ToastProvider } from './components/Toast'
+// Fontes self-hosted (sem chamada ao Google Fonts) — issue #31.
+import '@fontsource-variable/fraunces'
+import '@fontsource-variable/manrope'
 import './index.css'
 
 createRoot(document.getElementById('root')!).render(

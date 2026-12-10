@@ -5,6 +5,7 @@ import { TrocarSenhaModal } from './TrocarSenhaModal'
 import type { Papel } from '../api/types'
 import { iniciais } from '../lib/format'
 import { ehDemo } from '../lib/ambiente'
+import { MARCA_MONOGRAMA, MARCA_NOME } from '../lib/marca'
 
 interface ItemMenu {
   para: string
@@ -46,9 +47,9 @@ export function Layout() {
     <div className="app-shell">
       <aside className={`sidebar ${menuAberto ? 'sidebar-open' : ''}`}>
         <div className="brand">
-          <span className="brand-mark">GA</span>
+          <span className="brand-mark">{MARCA_MONOGRAMA}</span>
           <div>
-            <strong>GA Clinic &amp; Academy</strong>
+            <strong>{MARCA_NOME}</strong>
             <small>CRM · Estética</small>
           </div>
         </div>

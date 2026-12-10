@@ -4,6 +4,7 @@ import { useAuth } from '../auth/AuthContext'
 import { useToast } from '../components/Toast'
 import { mensagemErro } from '../api/client'
 import { Field } from '../components/ui'
+import { MARCA_MONOGRAMA } from '../lib/marca'
 import { CONTAS_DEMO, SENHA_DEMO, ehDemo, mostrarContasDemo } from '../lib/ambiente'
 
 export function LoginPage() {
@@ -42,7 +43,7 @@ export function LoginPage() {
   return (
     <div className="login-wrap">
       <div className="login-hero">
-        <span className="hero-mark">GA</span>
+        <span className="hero-mark">{MARCA_MONOGRAMA}</span>
         <h2>Gestão completa da sua clínica de estética</h2>
         <p>Pacientes, anamnese online, triagem, agenda e prontuário — tudo em um só lugar, com segurança e LGPD.</p>
         <ul>
