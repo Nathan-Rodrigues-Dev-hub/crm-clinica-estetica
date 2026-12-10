@@ -8,6 +8,7 @@ import { Modal } from '../components/Modal'
 import { Spinner } from '../components/Spinner'
 import { AnamneseView } from '../components/AnamneseView'
 import { formatarCpf, formatarTelefone, linkWhatsApp, localParaUtcIso, rotuloStatus } from '../lib/format'
+import { BlocoAlertas } from '../components/Alertas'
 import type { DecisaoResultado, ProcedimentoDto, ProfissionalListItem, SolicitacaoDetalhe } from '../api/types'
 
 export function TriagemDetalhePage() {
@@ -58,6 +59,8 @@ export function TriagemDetalhePage() {
         subtitulo={`Interesse: ${sol.procedimentoInteresse}`}
         acao={<button className="btn btn-ghost" onClick={() => navigate('/triagem')}>← Voltar</button>}
       />
+
+      <BlocoAlertas alertas={sol.alertas ?? []} />
 
       <div className="grid grid-2">
         <div>
@@ -197,7 +200,8 @@ function RecusarModal({ sol, onFechar, onDecidido }: {
   onDecidido: (r: DecisaoResultado) => void
 }) {
   const toast = useToast()
-  const [motivo, setMotivo] = useState('')
+  // Motivo já vem sugerido com os alertas que impedem (#54); o profissional pode editar.
+  const [motivo, setMotivo] = useState(sol.motivoRecusaSugerido ?? '')
   const [enviando, setEnviando] = useState(false)
 
   const confirmar = async () => {

@@ -5,7 +5,8 @@ import { useAuth } from '../auth/AuthContext'
 import { Badge, Card, EmptyState, PageHeader } from '../components/ui'
 import { Spinner } from '../components/Spinner'
 import { formatarDataHora, formatarTelefone, rotuloStatus } from '../lib/format'
-import { Inbox } from 'lucide-react'
+import { Inbox, Lock } from 'lucide-react'
+import { SeloAlertas } from '../components/Alertas'
 import type { SolicitacaoListItem, StatusSolicitacao } from '../api/types'
 
 const FILTROS: { valor?: StatusSolicitacao; rotulo: string }[] = [
@@ -28,11 +29,14 @@ export function TriagemPage() {
   const [filtro, setFiltro] = useState<StatusSolicitacao | undefined>(undefined)
   const [itens, setItens] = useState<SolicitacaoListItem[]>([])
   const [carregando, setCarregando] = useState(true)
+  const [soImpedimento, setSoImpedimento] = useState(false)
 
   useEffect(() => {
     setCarregando(true)
     triagemApi.fila(filtro).then((r) => setItens(r.data)).finally(() => setCarregando(false))
   }, [filtro])
+
+  const visiveis = soImpedimento ? itens.filter((s) => (s.qtdImpedimentos ?? 0) > 0) : itens
 
   return (
     <>
@@ -50,6 +54,12 @@ export function TriagemPage() {
             </button>
           ))}
         </div>
+        {podeVerDetalhe && (
+          <label className="checkbox toggle-filtro">
+            <input type="checkbox" checked={soImpedimento} onChange={(e) => setSoImpedimento(e.target.checked)} />
+            <span>Só com impedimento</span>
+          </label>
+        )}
       </div>
 
       {!podeVerDetalhe && (
@@ -59,7 +69,7 @@ export function TriagemPage() {
       <Card style={{ padding: 0 }}>
         {carregando ? (
           <Spinner label="Carregando fila…" />
-        ) : itens.length === 0 ? (
+        ) : visiveis.length === 0 ? (
           <EmptyState icone={<Inbox size={28} strokeWidth={1.5} />} titulo="Fila vazia" texto="Nenhuma solicitação neste filtro." />
         ) : (
           <div className="table-wrap">
@@ -71,11 +81,12 @@ export function TriagemPage() {
                   <th>Telefone</th>
                   <th>Recebida em</th>
                   <th>Status</th>
+                  {podeVerDetalhe && <th>Alertas</th>}
                   <th></th>
                 </tr>
               </thead>
               <tbody>
-                {itens.map((s) => (
+                {visiveis.map((s) => (
                   <tr
                     key={s.id}
                     className={podeVerDetalhe ? 'row-click' : ''}
@@ -86,7 +97,8 @@ export function TriagemPage() {
                     <td>{formatarTelefone(s.telefone)}</td>
                     <td>{formatarDataHora(s.dataEnvio)}</td>
                     <td><Badge texto={rotuloStatus(s.status)} tom={tomStatus(s.status)} /></td>
-                    <td className="text-right">{podeVerDetalhe ? <span className="link-btn">Avaliar →</span> : <span className="badge badge-neutro">🔒</span>}</td>
+                    {podeVerDetalhe && <td><SeloAlertas impede={s.qtdImpedimentos} atencao={s.qtdAtencao} /></td>}
+                    <td className="text-right">{podeVerDetalhe ? <span className="link-btn">Avaliar →</span> : <span className="muted" title="Detalhe clínico restrito"><Lock size={15} aria-label="Restrito" /></span>}</td>
                   </tr>
                 ))}
               </tbody>

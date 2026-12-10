@@ -124,6 +124,17 @@ export interface SolicitacaoListItem {
   procedimentoInteresse: string
   status: StatusSolicitacao
   dataEnvio: string
+  /** Alertas de contraindicação (#54). Nulos para a Recepção, que não vê dado clínico. */
+  qtdImpedimentos?: number | null
+  qtdAtencao?: number | null
+}
+
+export type NivelAlerta = 'Impede' | 'Atencao' | 'Informativo'
+
+export interface AlertaAnamnese {
+  nivel: NivelAlerta
+  titulo: string
+  mensagem: string
 }
 
 export interface RespostasAnamnese {
@@ -193,6 +204,8 @@ export interface SolicitacaoDetalhe {
   motivoRecusa: string | null
   agendamentoId: string | null
   anamnese: AnamneseDetalhe
+  alertas: AlertaAnamnese[]
+  motivoRecusaSugerido: string | null
 }
 
 export interface AgendarDecisaoRequest {

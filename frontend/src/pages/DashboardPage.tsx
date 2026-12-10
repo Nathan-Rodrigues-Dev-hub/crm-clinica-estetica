@@ -4,6 +4,7 @@ import { agendaApi, procedimentosApi, triagemApi } from '../api/services'
 import { useAuth } from '../auth/AuthContext'
 import { Card, PageHeader } from '../components/ui'
 import { ArrowRight, Link2 } from 'lucide-react'
+import { SeloAlertas } from '../components/Alertas'
 import { GerarLinkModal } from '../components/GerarLinkModal'
 import { Spinner } from '../components/Spinner'
 import { formatarHora, rotuloStatus } from '../lib/format'
@@ -82,7 +83,10 @@ export function DashboardPage() {
                     <strong className="list-title">{s.pacienteNome}</strong>
                     <small className="muted">{s.procedimentoInteresse}</small>
                   </div>
-                  <span className={`badge ${s.status === 'EmTriagem' ? 'badge-alerta' : 'badge-neutro'}`}>{rotuloStatus(s.status)}</span>
+                  <div className="row" style={{ gap: 6, flexWrap: 'nowrap' }}>
+                    <SeloAlertas impede={s.qtdImpedimentos} atencao={s.qtdAtencao} />
+                    <span className={`badge ${s.status === 'EmTriagem' ? 'badge-alerta' : 'badge-neutro'}`}>{rotuloStatus(s.status)}</span>
+                  </div>
                 </Link>
               ))}
             </div>

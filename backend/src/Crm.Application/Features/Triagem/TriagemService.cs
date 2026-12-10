@@ -30,13 +30,30 @@ public class TriagemService
             ? query.Where(s => s.Status == st)
             : query.Where(s => s.Status == StatusSolicitacao.Recebida || s.Status == StatusSolicitacao.EmTriagem);
 
-        var itens = await query
+        var linhas = await query
             .OrderBy(s => s.DataEnvio)
-            .Select(s => new SolicitacaoListItem(
-                s.Id, s.PacienteId, s.Paciente!.Nome, s.Paciente.Telefone,
-                s.ProcedimentoInteresse != null ? s.ProcedimentoInteresse.Nome : (s.ProcedimentoInteresseTexto ?? "—"),
-                s.Status, s.DataEnvio))
+            .Select(s => new
+            {
+                s.Id, s.PacienteId, PacienteNome = s.Paciente!.Nome, s.Paciente.Telefone,
+                Procedimento = s.ProcedimentoInteresse != null ? s.ProcedimentoInteresse.Nome : (s.ProcedimentoInteresseTexto ?? "—"),
+                s.Status, s.DataEnvio, s.Anamnese
+            })
             .ToListAsync(ct);
+
+        // Contagem de alertas (#54) só para quem pode ver dado clínico — a Recepção vê a fila sem ela.
+        var veClinico = _user.Papel is not Papel.Recepcao;
+        var itens = linhas.Select(l =>
+        {
+            int? impede = null, atencao = null;
+            if (veClinico && l.Anamnese is not null)
+            {
+                var alertas = AlertasAnamnese.Avaliar(l.Anamnese, l.Procedimento);
+                impede = alertas.Count(a => a.Nivel == NivelAlerta.Impede);
+                atencao = alertas.Count(a => a.Nivel == NivelAlerta.Atencao);
+            }
+            return new SolicitacaoListItem(l.Id, l.PacienteId, l.PacienteNome, l.Telefone, l.Procedimento,
+                l.Status, l.DataEnvio, impede, atencao);
+        }).ToList();
 
         return Result.Ok(itens);
     }
@@ -53,12 +70,16 @@ public class TriagemService
         if (s is null) return Result.Falha<SolicitacaoDetalhe>("Solicitação não encontrada.", ErrorType.NotFound);
 
         var a = s.Anamnese!;
+        var procedimento = s.ProcedimentoInteresse?.Nome ?? s.ProcedimentoInteresseTexto ?? "—";
+        var alertas = AlertasAnamnese.Avaliar(a, procedimento);
         var dto = new SolicitacaoDetalhe(
             s.Id, s.PacienteId, s.Paciente!.Nome, s.Paciente.Telefone, s.Paciente.Cpf,
-            s.ProcedimentoInteresse?.Nome ?? s.ProcedimentoInteresseTexto ?? "—",
+            procedimento,
             s.Status, s.DataEnvio, s.MotivoRecusa, s.AgendamentoId,
             new AnamneseDetalhe(a.Id, a.DataPreenchimento, a.Peso, a.Altura, a.Imc,
-                a.PressaoArterial, a.MotivoEstetico, a.AceiteDeclaracao, a.Respostas));
+                a.PressaoArterial, a.MotivoEstetico, a.AceiteDeclaracao, a.Respostas),
+            alertas,
+            AlertasAnamnese.MotivoRecusaSugerido(alertas));
 
         return Result.Ok(dto);
     }

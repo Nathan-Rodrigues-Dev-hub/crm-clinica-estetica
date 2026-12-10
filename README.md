@@ -22,7 +22,7 @@ A demo é uma cópia separada do sistema, com banco próprio e populado com paci
 3. **Triagem**: a solicitação acabou de chegar. Abra como Admin ou Profissional, veja a anamnese e o IMC e **agende**. A mensagem com a data sai pronta para o WhatsApp.
 4. **Agenda**: o novo horário aparece, sem colisão com os outros. Marque um atendimento como realizado e informe o valor.
 5. **Paciente**: histórico de anamneses e galeria de mídia. Suba uma foto de "antes" na hora.
-6. **Triagem → Recusadas**: exemplo de recusa por contraindicação (gestante).
+6. **Alertas de contraindicação**: na fila, a Vitória aparece com o selo "1 impede" (gestante). Abra a solicitação: o bloco de alertas aparece no topo e, ao clicar em **Recusar**, o motivo já vem sugerido. O sistema só alerta, quem decide é o profissional. A aba **Recusadas** tem um caso já decidido.
 7. **LGPD**: anonimização da paciente.
 
 ## Fluxo de entrada (o coração do produto)

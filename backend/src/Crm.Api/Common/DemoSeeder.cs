@@ -258,6 +258,22 @@ public static class DemoSeeder
                     ? RespostasFicticias(0, gestante: true)
                     : RespostasFicticias(fila.Length + f.horasAtras)
             };
+            // Casos para a demo dos alertas de contraindicação na triagem (#54).
+            switch (f.nome)
+            {
+                case "Vitória Amaral Pacheco": // Impede: gestante pedindo preenchimento
+                    anamnese.Respostas.Gestante = true;
+                    anamnese.Respostas.SemanasGestacao = 14;
+                    break;
+                case "Tatiana Ribeiro Falcão": // Atenção: marcapasso + alergia
+                    anamnese.Respostas.Marcapasso = true;
+                    anamnese.Respostas.PossuiAlergia = true;
+                    anamnese.Respostas.AlergiaDetalhe = "lidocaína";
+                    break;
+                case "Sofia Guimarães Leal": // Atenção: em tratamento médico
+                    anamnese.Respostas.EmTratamentoMedico = true;
+                    break;
+            }
             anamnese.RecalcularImc();
             db.Pacientes.Add(paciente);
             db.Anamneses.Add(anamnese);

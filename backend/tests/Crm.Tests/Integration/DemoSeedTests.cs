@@ -85,3 +85,39 @@ public class DemoRecriarTests
         }
     }
 }
+
+/// <summary>Alertas de contraindicação na triagem (#54, etapa A), usando os casos da demo.</summary>
+public class AlertasTriagemTests : IClassFixture<DemoWebApplicationFactory>
+{
+    private readonly DemoWebApplicationFactory _factory;
+    public AlertasTriagemTests(DemoWebApplicationFactory factory) => _factory = factory;
+
+    private static JsonElement Item(JsonElement fila, string nome) =>
+        fila.EnumerateArray().Single(i => i.GetProperty("pacienteNome").GetString() == nome);
+
+    [Fact]
+    public async Task Fila_mostra_contagem_para_profissional_e_esconde_da_recepcao()
+    {
+        var prof = await _factory.ClientComoAsync(ApiHelpers.Profissional);
+        var fila = await prof.GetFromJsonAsync<JsonElement>("/api/triagem", ApiHelpers.Json);
+        Item(fila, "Vitória Amaral Pacheco").GetProperty("qtdImpedimentos").GetInt32().Should().Be(1);
+        Item(fila, "Tatiana Ribeiro Falcão").GetProperty("qtdAtencao").GetInt32().Should().Be(2);
+
+        var recepcao = await _factory.ClientComoAsync(ApiHelpers.Recepcao);
+        var filaRecepcao = await recepcao.GetFromJsonAsync<JsonElement>("/api/triagem", ApiHelpers.Json);
+        Item(filaRecepcao, "Vitória Amaral Pacheco").GetProperty("qtdImpedimentos").ValueKind.Should().Be(JsonValueKind.Null);
+    }
+
+    [Fact]
+    public async Task Detalhe_traz_alertas_e_motivo_sugerido_sem_recusar_sozinho()
+    {
+        var admin = await _factory.ClientComoAsync(ApiHelpers.Admin);
+        var fila = await admin.GetFromJsonAsync<JsonElement>("/api/triagem", ApiHelpers.Json);
+        var id = Item(fila, "Vitória Amaral Pacheco").GetProperty("id").GetGuid();
+
+        var det = await admin.GetFromJsonAsync<JsonElement>($"/api/triagem/{id}", ApiHelpers.Json);
+        det.GetProperty("status").GetString().Should().Be("Recebida", "o sistema só alerta, nunca recusa sozinho");
+        det.GetProperty("alertas")[0].GetProperty("nivel").GetString().Should().Be("Impede");
+        det.GetProperty("motivoRecusaSugerido").GetString().Should().Contain("14 semanas");
+    }
+}
