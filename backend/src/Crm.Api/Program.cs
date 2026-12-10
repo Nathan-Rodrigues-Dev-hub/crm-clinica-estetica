@@ -102,11 +102,28 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
+// Imagem única (API + SPA, ver deploy/Dockerfile.single): se o build do frontend estiver em
+// wwwroot, a própria API serve o site. No deploy com Caddy a pasta não existe e nada muda.
+var servirSpa = app.Environment.WebRootPath is { } webRoot && File.Exists(Path.Combine(webRoot, "index.html"));
+if (servirSpa)
+{
+    app.UseDefaultFiles();
+    app.UseStaticFiles();
+}
+// Roteamento explícito DEPOIS dos estáticos: senão o fallback do SPA casa primeiro e
+// /assets/*.js volta como index.html.
+app.UseRouting();
+
 app.UseCors();
 app.UseRateLimiter();
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
+if (servirSpa)
+{
+    // Rotas do React Router caem no index.html; /api/* inexistente continua 404.
+    app.MapFallbackToFile("{*caminho:regex(^(?!api/).*$)}", "index.html");
+}
 
 // Aplica migrations e faz o seed inicial.
 await DbSeeder.SeedAsync(app.Services, app.Configuration);

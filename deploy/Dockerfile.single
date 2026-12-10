@@ -1,0 +1,40 @@
+# Imagem ÚNICA: API .NET 8 + frontend React servido pela própria API (wwwroot).
+# Pensada para hospedagem gratuita de um container só (ex.: Render) — sem Caddy.
+# Contexto de build: a RAIZ do repositório.
+#   docker build -f deploy/Dockerfile.single -t crm-demo .   (VITE_DEMO=true por padrão; --build-arg VITE_DEMO=false tira a faixa de demo)
+# Para produção no VPS continue usando docker-compose.prod.yml (Caddy + HTTPS próprio).
+
+# ---- frontend ----
+FROM node:20-alpine AS web
+WORKDIR /web
+COPY frontend/package.json frontend/package-lock.json ./
+RUN npm ci
+COPY frontend/ ./
+# API na mesma origem (/api/...). VITE_DEMO=true liga a faixa e o login de um clique da demo.
+ARG VITE_DEMO=true
+ENV VITE_API_URL="" VITE_DEMO=${VITE_DEMO}
+RUN npm run build
+
+# ---- api ----
+FROM mcr.microsoft.com/dotnet/sdk:8.0 AS api
+WORKDIR /src
+COPY backend/src/Crm.Domain/Crm.Domain.csproj src/Crm.Domain/
+COPY backend/src/Crm.Application/Crm.Application.csproj src/Crm.Application/
+COPY backend/src/Crm.Infrastructure/Crm.Infrastructure.csproj src/Crm.Infrastructure/
+COPY backend/src/Crm.Api/Crm.Api.csproj src/Crm.Api/
+RUN dotnet restore src/Crm.Api/Crm.Api.csproj
+COPY backend/src/ src/
+RUN dotnet publish src/Crm.Api/Crm.Api.csproj -c Release -o /app /p:UseAppHost=false
+
+# ---- runtime ----
+FROM mcr.microsoft.com/dotnet/aspnet:8.0
+WORKDIR /app
+ENV ASPNETCORE_ENVIRONMENT=Production \
+    ASPNETCORE_URLS=http://+:8080 \
+    DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=false \
+    Storage__LocalPath=/data/uploads
+RUN mkdir -p /data/uploads
+COPY --from=api /app ./
+COPY --from=web /web/dist ./wwwroot
+EXPOSE 8080
+ENTRYPOINT ["dotnet", "Crm.Api.dll"]

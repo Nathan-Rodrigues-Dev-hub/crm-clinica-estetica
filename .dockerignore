@@ -1,0 +1,10 @@
+# Contexto da imagem única (deploy/Dockerfile.single).
+**/node_modules
+**/dist
+**/bin
+**/obj
+**/.vs
+.git
+*.pptx
+*.pdf
+deploy/.env

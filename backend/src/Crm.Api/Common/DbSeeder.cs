@@ -17,6 +17,12 @@ public static class DbSeeder
 
         await db.Database.MigrateAsync();
 
+        // Demo hospedada em plano gratuito (sem shell para rodar demo-reset.sh): recria os dados
+        // fictícios a cada start, para a agenda estar sempre na semana atual. Exige Seed:Demo
+        // E Seed:DemoRecriarAoIniciar — as duas juntas nunca devem existir num stack de produção.
+        if (config.GetValue<bool?>("Seed:Demo") == true && config.GetValue<bool?>("Seed:DemoRecriarAoIniciar") == true)
+            await DemoSeeder.ApagarTudoAsync(db);
+
         var clinica = await db.Clinicas.FirstOrDefaultAsync();
         if (clinica is null)
         {

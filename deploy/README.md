@@ -94,6 +94,30 @@ git pull && docker compose -f docker-compose.prod.yml up -d --build
 docker compose -f docker-compose.prod.yml down
 ```
 
+## Demo gratuita (sem domínio, sem VPS)
+
+Para colocar a **demonstração** no ar sem pagar nada e sem comprar domínio, use uma imagem única (API + site no mesmo container, `deploy/Dockerfile.single`) em dois serviços gratuitos:
+
+- **[Render](https://render.com)** roda o container no plano free e dá um endereço `https://<nome>.onrender.com` com HTTPS.
+- **[Neon](https://neon.tech)** fornece o Postgres gratuito. O plano free não expira e não pede cartão. O Postgres gratuito do próprio Render é apagado depois de 30 dias, por isso não é usado aqui.
+
+### Passo a passo (cerca de 15 minutos, tudo pelo navegador)
+
+1. **Neon**: crie uma conta e um projeto (região *AWS US East* fica perto do Render) e copie a **connection string**. Ela tem o formato `postgresql://usuario:senha@ep-xxxx.neon.tech/neondb?sslmode=require`. Pode colar nesse formato mesmo: a API converte sozinha.
+2. **Render**: crie uma conta entrando com o GitHub e clique em **New → Blueprint**. Escolha este repositório e o branch. O Render lê o `render.yaml` da raiz.
+3. Quando ele pedir `ConnectionStrings__DefaultConnection`, cole a connection string do Neon. A `Jwt__Key` é gerada sozinha.
+4. **Apply**. O primeiro build leva de 5 a 10 minutos. No fim aparece o endereço `https://crm-clinica-demo.onrender.com` (ou com um sufixo, se o nome já estiver em uso).
+5. Coloque esse endereço no topo do `README.md` (seção "Demonstração ao vivo").
+
+### Como se comporta no plano gratuito
+
+- **Dorme depois de 15 minutos sem acesso.** O primeiro acesso depois disso leva cerca de 1 minuto. **Abra a demo uns 2 minutos antes de apresentar.**
+- Cada vez que acorda ou reinicia, ela **recria pacientes, triagem e agenda** (`Seed__DemoRecriarAoIniciar`), então "hoje" na agenda é sempre hoje. Clínica, usuários e catálogo são mantidos, e quem já estava logado continua logado.
+- O disco é temporário: fotos enviadas durante a apresentação somem no próximo reinício. Para uma demo, tudo bem.
+- Cada `git push` no branch configurado gera um deploy novo (`autoDeploy`).
+
+> Isso é **só para demonstração**. A clínica real continua no VPS (`docker-compose.prod.yml`): dados de saúde precisam de disco persistente, backup e servidor no Brasil.
+
 ## Ambiente de demonstração (apresentar ao vivo sem dado real)
 
 Uma **segunda cópia do sistema**, com **dados 100% fictícios**, no mesmo VPS e em outro subdomínio (ex.: `demo.suaclinica.com.br`). Serve para apresentar a clientes e investidores e para testar uma feature em tela antes da produção ([issue #24](https://github.com/Nathan-Rodrigues-Dev-hub/crm-clinica-estetica/issues/24)). **Nada da produção aparece nela.** Banco, uploads e chave JWT são separados, então um login da demo não vale na produção.

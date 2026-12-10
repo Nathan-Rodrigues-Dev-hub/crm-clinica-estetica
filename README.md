@@ -6,11 +6,14 @@ CRM para clínicas de estética. Digitaliza a operação: captação da paciente
 
 ## Demonstração ao vivo
 
-> 🔗 **Demo:** `https://demo.<seu-domínio>` (dados 100% fictícios, recriados antes de cada apresentação)
+> 🔗 **Demo:** `https://crm-clinica-demo.onrender.com` *(troque pelo endereço real depois do primeiro deploy)*. Os dados são 100% fictícios e recriados a cada reinício. Se a demo estiver "dormindo", o primeiro acesso leva cerca de 1 minuto.
 >
 > Na tela de login, entre com um clique como **Admin**, **Recepção** ou **Profissional** (senha `Admin@123`).
 
-A demo é uma cópia separada do sistema no mesmo VPS, com banco próprio e populado com pacientes, fila de triagem e agenda da semana inventados. Nenhum dado real de paciente aparece nela. Como subir e como recriar: [`deploy/README.md` → Ambiente de demonstração](deploy/README.md#ambiente-de-demonstração-apresentar-ao-vivo-sem-dado-real).
+A demo é uma cópia separada do sistema, com banco próprio e populado com pacientes, fila de triagem e agenda da semana inventados. Nenhum dado real de paciente aparece nela. Há duas formas de subir:
+
+- **De graça, sem domínio:** Render + Neon, pelo `render.yaml` da raiz. Veja [`deploy/README.md` → Demo gratuita](deploy/README.md#demo-gratuita-sem-domínio-sem-vps).
+- **No VPS da produção, num subdomínio `demo.`:** veja [`deploy/README.md` → Ambiente de demonstração](deploy/README.md#ambiente-de-demonstração-apresentar-ao-vivo-sem-dado-real).
 
 **Roteiro sugerido (cerca de 6 min):**
 
@@ -37,6 +40,7 @@ A cliente demonstra interesse → a clínica envia um **link de anamnese sem log
 | `backend/` | **API .NET 8** (Clean Architecture) — Fase 1 implementada e testada. Ver `backend/README-backend.md`. |
 | `frontend/` | **App React + Vite + TypeScript** — Fase 1 implementada. Ver `frontend/README.md`. |
 | `deploy/` | Deploy de produção (VPS único, Docker Compose: Postgres + API + Caddy/HTTPS) e ambiente de **demonstração** opcional (`docker-compose.demo.yml`, `demo-reset.sh`). Ver `deploy/README.md`. |
+| `render.yaml` | Blueprint da **demo gratuita** no Render (imagem única `deploy/Dockerfile.single` + Postgres do Neon). |
 | `.github/workflows/ci.yml` | CI (GitHub Actions): build + testes do backend (com Postgres) e build do frontend. |
 
 ## Status

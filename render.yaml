@@ -1,0 +1,42 @@
+# Blueprint do Render: DEMO gratuita do CRM (dados fictícios), sem domínio próprio.
+# Gera um endereço https://<nome>.onrender.com. Banco: Postgres gratuito do Neon (não expira),
+# cuja connection string você cola no painel do Render ao criar o Blueprint.
+# Passo a passo: deploy/README.md → "Demo gratuita (sem domínio, sem VPS)".
+#
+# NÃO use isto para a clínica real: plano gratuito dorme após 15 min sem acesso, o disco é
+# apagado a cada reinício (fotos somem) e os dados de atendimento são recriados a cada start.
+
+services:
+  - type: web
+    name: crm-clinica-demo
+    runtime: docker
+    plan: free
+    region: virginia
+    dockerfilePath: ./deploy/Dockerfile.single
+    dockerContext: .
+    healthCheckPath: /
+    autoDeploy: true
+    envVars:
+      - key: PORT
+        value: "8080"
+      # Connection string do Neon (postgresql://...?sslmode=require). Preencha no painel.
+      - key: ConnectionStrings__DefaultConnection
+        sync: false
+      - key: Jwt__Key
+        generateValue: true
+      - key: Jwt__Issuer
+        value: Crm.Api.Demo
+      - key: Jwt__Audience
+        value: Crm.Client.Demo
+      - key: Seed__ClinicaNome
+        value: Clínica Demonstração
+      - key: Seed__AdminNome
+        value: Paula Andrade
+      - key: Seed__Procedimentos
+        value: "true"
+      - key: Seed__Demo
+        value: "true"
+      # Recria pacientes/triagem/agenda a cada start (o Render reinicia quando a demo "acorda"),
+      # então a agenda sempre cai na semana atual.
+      - key: Seed__DemoRecriarAoIniciar
+        value: "true"

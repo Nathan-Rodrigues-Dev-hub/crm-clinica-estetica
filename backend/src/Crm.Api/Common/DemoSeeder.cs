@@ -37,6 +37,29 @@ public static class DemoSeeder
         new("Patrícia Lacerda Mota", "(21) 90000-1112", 1981, "F", "@patilacerda", "Quero melhorar a sustentação do rosto."),
     };
 
+    /// <summary>
+    /// Apaga os dados de atendimento (pacientes, anamneses, triagem, agenda, mídia, links, auditoria)
+    /// para a demo ser recriada. Clínica, usuários e catálogo ficam — assim o login de quem já
+    /// estava com o app aberto continua valendo. Só para a demo.
+    /// </summary>
+    public static async Task ApagarTudoAsync(AppDbContext db)
+    {
+        var tipos = new[]
+        {
+            typeof(Paciente), typeof(Anamnese), typeof(SolicitacaoAtendimento), typeof(Agendamento),
+            typeof(Midia), typeof(AnamneseLink), typeof(LogAuditoria)
+        };
+        var tabelas = tipos
+            .Select(t => db.Model.FindEntityType(t)?.GetTableName())
+            .Where(n => n is not null)
+            .Select(n => $"\"{n}\"")
+            .ToList();
+#pragma warning disable EF1002 // nomes de tabela vêm do próprio modelo do EF, não de entrada externa
+        await db.Database.ExecuteSqlRawAsync($"TRUNCATE {string.Join(", ", tabelas)} CASCADE");
+#pragma warning restore EF1002
+        Console.WriteLine("[DemoSeeder] Dados de atendimento da demo apagados para serem recriados.");
+    }
+
     public static async Task SeedAsync(AppDbContext db, Clinica clinica)
     {
         if (await db.Pacientes.AnyAsync()) return;

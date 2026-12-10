@@ -15,6 +15,7 @@ public static class DependencyInjection
     {
         var connectionString = config.GetConnectionString("DefaultConnection")
             ?? throw new InvalidOperationException("ConnectionStrings:DefaultConnection não configurada.");
+        connectionString = ConnectionStringPostgres.Normalizar(connectionString);
 
         services.AddDbContext<AppDbContext>(options =>
             options.UseNpgsql(connectionString, npg => npg.MigrationsAssembly(typeof(AppDbContext).Assembly.FullName)));

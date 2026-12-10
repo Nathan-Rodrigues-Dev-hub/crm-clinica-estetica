@@ -1,9 +1,9 @@
 /**
- * Ambiente de demonstração (deploy/docker-compose.demo.yml): o mesmo build do SPA é servido
- * na produção e na demo, então a distinção é feita pelo endereço — a demo roda num
- * subdomínio que começa com "demo." (ex.: demo.suaclinica.com.br).
+ * Ambiente de demonstração. Dois jeitos de ligar:
+ * - build com VITE_DEMO=true (imagem única em hospedagem gratuita, deploy/Dockerfile.single);
+ * - subdomínio começando com "demo." (deploy/docker-compose.demo.yml, que usa o mesmo build da produção).
  */
-export const ehDemo = window.location.hostname.startsWith('demo.')
+export const ehDemo = import.meta.env.VITE_DEMO === 'true' || window.location.hostname.startsWith('demo.')
 
 /** Mostrar atalhos de login com as contas públicas: só na demo e no `npm run dev`. */
 export const mostrarContasDemo = ehDemo || import.meta.env.DEV

@@ -51,3 +51,37 @@ public class DemoSeedTests : IClassFixture<DemoWebApplicationFactory>
         resp.StatusCode.Should().Be(HttpStatusCode.OK);
     }
 }
+
+/// <summary>Seed:DemoRecriarAoIniciar: um segundo start apaga o que foi criado e recria a demo.</summary>
+public class DemoRecriarTests
+{
+    [Fact]
+    public async Task Reinicio_com_recriar_ligado_volta_ao_estado_inicial()
+    {
+        await using var factory = new DemoRecriarFactory();
+        var admin = await factory.ClientComoAsync(ApiHelpers.Admin);
+        var antes = (await admin.GetFromJsonAsync<JsonElement>("/api/pacientes", ApiHelpers.Json)).GetArrayLength();
+
+        // Simula algo criado durante a apresentação…
+        var resp = await admin.PostAsJsonAsync("/api/pacientes", new { nome = "Paciente da plateia", telefone = "(21) 90000-9999" });
+        resp.IsSuccessStatusCode.Should().BeTrue(await resp.Content.ReadAsStringAsync());
+
+        // …e um novo start (o seeder roda de novo sobre o mesmo banco).
+        await Crm.Api.Common.DbSeeder.SeedAsync(factory.Services, factory.Configuracao);
+
+        var depois = (await admin.GetFromJsonAsync<JsonElement>("/api/pacientes", ApiHelpers.Json)).GetArrayLength();
+        depois.Should().Be(antes);
+    }
+
+    private sealed class DemoRecriarFactory : DemoWebApplicationFactory
+    {
+        public Microsoft.Extensions.Configuration.IConfiguration Configuracao =>
+            (Microsoft.Extensions.Configuration.IConfiguration)Services.GetService(typeof(Microsoft.Extensions.Configuration.IConfiguration))!;
+
+        protected override void ConfigureWebHost(IWebHostBuilder builder)
+        {
+            base.ConfigureWebHost(builder);
+            builder.UseSetting("Seed:DemoRecriarAoIniciar", "true");
+        }
+    }
+}
