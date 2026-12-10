@@ -64,8 +64,13 @@ export function linkWhatsApp(telefone: string | null | undefined, mensagem: stri
   return `https://wa.me/${comDdi}?text=${encodeURIComponent(mensagem)}`
 }
 
+/** Rótulo legível de status vindo da API (enums sem espaço, ex.: "EmTriagem" → "Em triagem"). */
+export function rotuloStatus(status: string): string {
+  return status.replace(/([a-zà-ú])([A-Z])/g, (_, a: string, b: string) => `${a} ${b.toLowerCase()}`)
+}
+
 export function iniciais(nome: string): string {
-  const partes = nome.trim().split(/\s+/)
+  const partes = nome.trim().split(/\s+/).filter((p) => /^\p{L}/u.test(p))
   const primeira = partes[0]?.[0] ?? ''
   const ultima = partes.length > 1 ? partes[partes.length - 1][0] : ''
   return (primeira + ultima).toUpperCase()

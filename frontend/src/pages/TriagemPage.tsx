@@ -4,7 +4,7 @@ import { triagemApi } from '../api/services'
 import { useAuth } from '../auth/AuthContext'
 import { Badge, Card, EmptyState, PageHeader } from '../components/ui'
 import { Spinner } from '../components/Spinner'
-import { formatarDataHora, formatarTelefone } from '../lib/format'
+import { formatarDataHora, formatarTelefone, rotuloStatus } from '../lib/format'
 import type { SolicitacaoListItem, StatusSolicitacao } from '../api/types'
 
 const FILTROS: { valor?: StatusSolicitacao; rotulo: string }[] = [
@@ -84,7 +84,7 @@ export function TriagemPage() {
                     <td>{s.procedimentoInteresse}</td>
                     <td>{formatarTelefone(s.telefone)}</td>
                     <td>{formatarDataHora(s.dataEnvio)}</td>
-                    <td><Badge texto={s.status} tom={tomStatus(s.status)} /></td>
+                    <td><Badge texto={rotuloStatus(s.status)} tom={tomStatus(s.status)} /></td>
                     <td className="text-right">{podeVerDetalhe ? <span className="link-btn">Avaliar →</span> : <span className="badge badge-neutro">🔒</span>}</td>
                   </tr>
                 ))}

@@ -137,5 +137,10 @@ public static class DbSeeder
 
             await db.SaveChangesAsync();
         }
+
+        // Dados fictícios para apresentação ao vivo (Seed:Demo = true). Só no stack de DEMO —
+        // nunca em produção. Só roda num banco sem pacientes.
+        if (config.GetValue<bool?>("Seed:Demo") == true)
+            await DemoSeeder.SeedAsync(db, clinica);
     }
 }

@@ -1,0 +1,65 @@
+# Ambiente de DEMONSTRAÇÃO no mesmo VPS da produção, em outro subdomínio (ex.: demo.suaclinica.com.br).
+# Banco, API, uploads e chave JWT SEPARADOS da produção — nenhum dado real aparece aqui.
+# O banco nasce populado com dados fictícios (Seed__Demo) e pode ser recriado a qualquer
+# momento com ./demo-reset.sh (faça isso pouco antes de apresentar: a agenda é relativa a "hoje").
+#
+# É um override do docker-compose.prod.yml (reaproveita o mesmo Caddy/porta 443). Para ligar,
+# coloque no .env:   COMPOSE_FILE=docker-compose.prod.yml:docker-compose.demo.yml
+# e daí em diante todo `docker compose ...` já usa os dois arquivos. Ver deploy/README.md.
+
+services:
+  db-demo:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: crm_demo
+      POSTGRES_PASSWORD: ${DEMO_POSTGRES_PASSWORD:?defina DEMO_POSTGRES_PASSWORD no .env}
+      POSTGRES_DB: crm_demo
+    # Postgres enxuto: a demo divide a máquina com a produção.
+    command: ["postgres", "-c", "shared_buffers=32MB", "-c", "max_connections=30"]
+    volumes:
+      - demo_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U crm_demo -d crm_demo"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api-demo:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db-demo:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ConnectionStrings__DefaultConnection: "Host=db-demo;Port=5432;Database=crm_demo;Username=crm_demo;Password=${DEMO_POSTGRES_PASSWORD}"
+      # Chave própria: um token da demo nunca vale na produção (e vice-versa).
+      Jwt__Key: "${DEMO_JWT_KEY:?defina DEMO_JWT_KEY no .env}"
+      Jwt__Issuer: "Crm.Api.Demo"
+      Jwt__Audience: "Crm.Client.Demo"
+      Jwt__ExpiraMinutos: "480"
+      Storage__LocalPath: "/data/uploads"
+      Cors__Origens__0: "https://${DEMO_DOMAIN}"
+      # Contas públicas da demo (senha Admin@123 — divulgada no README de propósito).
+      Seed__ClinicaNome: "${DEMO_CLINICA_NOME:-Clínica Demonstração}"
+      Seed__AdminNome: "Paula Andrade"
+      Seed__Procedimentos: "true"
+      Seed__Demo: "true"
+      Seed__LimiteProfissionais: "5"
+      # Sem SuperAdmin na demo.
+      Seed__SuperAdminSenha: ""
+    volumes:
+      - demo_uploads:/data/uploads
+
+  web:
+    environment:
+      DEMO_DOMAIN: "${DEMO_DOMAIN:?defina DEMO_DOMAIN no .env}"
+    volumes:
+      - ./Caddyfile.demo:/etc/caddy/sites/demo.caddy:ro
+
+volumes:
+  demo_pgdata:
+  demo_uploads:

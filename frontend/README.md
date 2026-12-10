@@ -44,6 +44,8 @@ Build de produção: `npm run build` (gera `dist/`).
 | Profissional | `profissional@clinica.local` | `Admin@123` |
 | Recepção | `recepcao@clinica.local` | `Admin@123` |
 
+No `npm run dev` e no ambiente de demonstração (hosts que começam com `demo.`, ver `src/lib/ambiente.ts`), a tela de login mostra botões de **entrar com um clique** para cada papel. Na demo aparece também uma faixa de "dados fictícios". Em produção a tela de login não sugere nenhuma conta nem vem com o formulário preenchido.
+
 ## Papéis e telas
 
 - **Recepção**: painel, triagem (fila, sem detalhe clínico), agenda, pacientes, catálogo (leitura), gerar link de anamnese.

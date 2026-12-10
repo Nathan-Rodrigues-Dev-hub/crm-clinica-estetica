@@ -1,0 +1,19 @@
+# Ambiente de DEMONSTRAÇÃO (dados fictícios) — montado em /etc/caddy/sites/ pelo docker-compose.demo.yml.
+# Mesmo SPA da produção, mas /api vai para a API de demo (banco separado).
+
+{$DEMO_DOMAIN} {
+	encode gzip zstd
+
+	# Demo não deve aparecer no Google.
+	header X-Robots-Tag "noindex, nofollow"
+
+	handle /api/* {
+		reverse_proxy api-demo:8080
+	}
+
+	handle {
+		root * /srv
+		try_files {path} /index.html
+		file_server
+	}
+}

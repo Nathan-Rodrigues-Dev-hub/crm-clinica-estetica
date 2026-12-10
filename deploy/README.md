@@ -87,10 +87,64 @@ docker compose -f docker-compose.prod.yml ps
 docker compose -f docker-compose.prod.yml logs -f api
 
 # Atualizar após um git pull
+# (com a demo ligada via COMPOSE_FILE no .env, use só `docker compose up -d --build`, sem -f)
 git pull && docker compose -f docker-compose.prod.yml up -d --build
 
 # Parar (mantém os dados)
 docker compose -f docker-compose.prod.yml down
+```
+
+## Ambiente de demonstração (apresentar ao vivo sem dado real)
+
+Uma **segunda cópia do sistema**, com **dados 100% fictícios**, no mesmo VPS e em outro subdomínio (ex.: `demo.suaclinica.com.br`). Serve para apresentar a clientes e investidores e para testar uma feature em tela antes da produção ([issue #24](https://github.com/Nathan-Rodrigues-Dev-hub/crm-clinica-estetica/issues/24)). **Nada da produção aparece nela.** Banco, uploads e chave JWT são separados, então um login da demo não vale na produção.
+
+```
+Caddy (443) ──┬─ DOMAIN       ──▶ api      ──▶ db        (produção, dados reais)
+              └─ DEMO_DOMAIN  ──▶ api-demo ──▶ db-demo   (demo, dados fictícios)
+```
+
+O banco da demo nasce populado (`Seed__Demo=true`, ver `backend/src/Crm.Api/Common/DemoSeeder.cs`):
+
+- 17 pacientes;
+- 4 solicitações pendentes na **triagem**, mais 1 recusada por contraindicação (gestante);
+- **agenda** da semana: atendimentos de hoje, dos próximos dias e dos dias anteriores (realizado, faltou, cancelado);
+- 2 profissionais e o catálogo de procedimentos.
+
+Nessa tela de login aparecem botões de **entrar com um clique** como Admin, Recepção ou Profissional (todos com a senha `Admin@123`). No app aparece uma faixa avisando que o ambiente é de demonstração.
+
+### Ligar a demo
+
+1. Crie um registro **A** `demo.<seu-domínio>` apontando para o IP do VPS.
+2. No `.env` do VPS, descomente e preencha o bloco **Ambiente de DEMONSTRAÇÃO** (veja o `.env.example`):
+   ```bash
+   COMPOSE_FILE=docker-compose.prod.yml:docker-compose.demo.yml
+   DEMO_DOMAIN=demo.suaclinica.com.br
+   DEMO_POSTGRES_PASSWORD=<outra senha>
+   DEMO_JWT_KEY=<openssl rand -base64 48, diferente da JWT_KEY>
+   ```
+3. Suba:
+   ```bash
+   docker compose up -d --build
+   ```
+
+> **Com a demo ligada, rode `docker compose ...` sem `-f`.** O `COMPOSE_FILE` do `.env` já inclui os dois arquivos. Se você passar `-f docker-compose.prod.yml` sozinho, o `.env` é ignorado: o Caddy é recriado sem o site da demo e ela sai do ar (a produção não é afetada).
+
+### Antes de cada apresentação: recriar a demo
+
+As datas da agenda são calculadas a partir do dia em que o banco é criado. Rode o reset pouco antes de apresentar, para que "hoje" na agenda seja hoje de fato. O reset também apaga o que o público tiver preenchido na apresentação anterior:
+
+```bash
+./demo-reset.sh
+```
+
+O script só remove `api-demo`, `db-demo` e os volumes da demo. A produção continua no ar.
+
+### Memória
+
+A demo acrescenta um Postgres enxuto e uma segunda API .NET, cerca de 300 a 400 MB. Num VPS de 2 GB cabe, mas fica no limite. Se a produção ficar lenta, desligue a demo entre apresentações:
+
+```bash
+docker compose stop api-demo db-demo
 ```
 
 ## Aceite (checklist do PRD)

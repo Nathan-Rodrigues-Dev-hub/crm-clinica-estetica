@@ -5,7 +5,7 @@ import { useAuth } from '../auth/AuthContext'
 import { Card, PageHeader } from '../components/ui'
 import { GerarLinkModal } from '../components/GerarLinkModal'
 import { Spinner } from '../components/Spinner'
-import { formatarHora } from '../lib/format'
+import { formatarHora, rotuloStatus } from '../lib/format'
 import type { AgendamentoDto, SolicitacaoListItem } from '../api/types'
 
 export function DashboardPage() {
@@ -93,7 +93,7 @@ export function DashboardPage() {
                     <strong style={{ color: 'var(--plum)' }}>{s.pacienteNome}</strong>
                     <small className="muted">{s.procedimentoInteresse}</small>
                   </div>
-                  <span className="badge badge-alerta">{s.status}</span>
+                  <span className="badge badge-alerta">{rotuloStatus(s.status)}</span>
                 </Link>
               ))}
             </div>

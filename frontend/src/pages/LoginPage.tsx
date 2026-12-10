@@ -4,6 +4,7 @@ import { useAuth } from '../auth/AuthContext'
 import { useToast } from '../components/Toast'
 import { mensagemErro } from '../api/client'
 import { Field } from '../components/ui'
+import { CONTAS_DEMO, SENHA_DEMO, ehDemo, mostrarContasDemo } from '../lib/ambiente'
 
 export function LoginPage() {
   const { usuario, login } = useAuth()
@@ -11,19 +12,19 @@ export function LoginPage() {
   const location = useLocation()
   const toast = useToast()
 
-  const [email, setEmail] = useState('admin@clinica.local')
-  const [senha, setSenha] = useState('Admin@123')
+  // Credenciais pré-preenchidas só na demo/dev — em produção a tela nunca sugere conta nenhuma.
+  const [email, setEmail] = useState(mostrarContasDemo ? CONTAS_DEMO[0].email : '')
+  const [senha, setSenha] = useState(mostrarContasDemo ? SENHA_DEMO : '')
   const [enviando, setEnviando] = useState(false)
 
   if (usuario) return <Navigate to="/" replace />
 
   const destino = (location.state as { from?: { pathname: string } } | null)?.from?.pathname ?? '/'
 
-  const submeter = async (e: FormEvent) => {
-    e.preventDefault()
+  const entrar = async (emailLogin: string, senhaLogin: string) => {
     setEnviando(true)
     try {
-      await login(email.trim(), senha)
+      await login(emailLogin.trim(), senhaLogin)
       toast.sucesso('Bem-vindo(a)!')
       navigate(destino, { replace: true })
     } catch (err) {
@@ -31,6 +32,11 @@ export function LoginPage() {
     } finally {
       setEnviando(false)
     }
+  }
+
+  const submeter = (e: FormEvent) => {
+    e.preventDefault()
+    void entrar(email, senha)
   }
 
   return (
@@ -62,10 +68,26 @@ export function LoginPage() {
             {enviando ? 'Entrando…' : 'Entrar'}
           </button>
 
-          <div className="login-seed">
-            <strong>Usuários de demonstração</strong> (senha <code>Admin@123</code>):<br />
-            <code>admin@clinica.local</code> · <code>profissional@clinica.local</code> · <code>recepcao@clinica.local</code>
-          </div>
+          {mostrarContasDemo && (
+            <div className="login-seed">
+              <strong>{ehDemo ? 'Ambiente de demonstração — dados fictícios.' : 'Contas de desenvolvimento.'}</strong>{' '}
+              Entre com um clique como:
+              <div className="login-demo-contas">
+                {CONTAS_DEMO.map((c) => (
+                  <button
+                    key={c.email}
+                    type="button"
+                    className="btn btn-ghost login-demo-conta"
+                    disabled={enviando}
+                    onClick={() => void entrar(c.email, SENHA_DEMO)}
+                  >
+                    <strong>{c.papel}</strong>
+                    <small>{c.descricao}</small>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
         </form>
       </div>
     </div>

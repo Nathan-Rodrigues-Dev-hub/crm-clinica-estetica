@@ -21,3 +21,7 @@
 		file_server
 	}
 }
+
+# Sites extras (ex.: o ambiente de demonstração — ver docker-compose.demo.yml). Sem o override
+# de demo a pasta fica vazia e este import não faz nada.
+import /etc/caddy/sites/*.caddy

@@ -7,7 +7,7 @@ import { Badge, Card, Field, PageHeader } from '../components/ui'
 import { Modal } from '../components/Modal'
 import { Spinner } from '../components/Spinner'
 import { AnamneseView } from '../components/AnamneseView'
-import { formatarCpf, formatarTelefone, linkWhatsApp, localParaUtcIso } from '../lib/format'
+import { formatarCpf, formatarTelefone, linkWhatsApp, localParaUtcIso, rotuloStatus } from '../lib/format'
 import type { DecisaoResultado, ProcedimentoDto, ProfissionalListItem, SolicitacaoDetalhe } from '../api/types'
 
 export function TriagemDetalhePage() {
@@ -64,7 +64,7 @@ export function TriagemDetalhePage() {
           <Card>
             <div className="spread" style={{ marginBottom: 12 }}>
               <h3>Dados da paciente</h3>
-              <Badge texto={sol.status} tom={sol.status === 'Agendada' ? 'sucesso' : sol.status === 'Recusada' ? 'erro' : sol.status === 'EmTriagem' ? 'alerta' : 'info'} />
+              <Badge texto={rotuloStatus(sol.status)} tom={sol.status === 'Agendada' ? 'sucesso' : sol.status === 'Recusada' ? 'erro' : sol.status === 'EmTriagem' ? 'alerta' : 'info'} />
             </div>
             <dl className="kv">
               <dt>Nome</dt><dd>{sol.pacienteNome}</dd>

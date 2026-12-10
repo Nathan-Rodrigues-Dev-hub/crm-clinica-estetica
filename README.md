@@ -4,6 +4,24 @@ CRM para clínicas de estética. Digitaliza a operação: captação da paciente
 
 > **Estratégia:** pensar grande, começar pequeno. Hoje roda em produção **single-tenant** (uma clínica por VPS/banco), mas com `ClinicaId` em toda entidade desde o início — o modelo de dados já é multi-tenant por baixo dos panos. A expansão para várias clínicas numa infraestrutura compartilhada (marca **Essenza**) está especificada e aguardando implementação: ver [issue #30](https://github.com/Nathan-Rodrigues-Dev-hub/crm-clinica-estetica/issues/30) (PRD) e [issue #31](https://github.com/Nathan-Rodrigues-Dev-hub/crm-clinica-estetica/issues/31) (identidade visual).
 
+## Demonstração ao vivo
+
+> 🔗 **Demo:** `https://demo.<seu-domínio>` (dados 100% fictícios, recriados antes de cada apresentação)
+>
+> Na tela de login, entre com um clique como **Admin**, **Recepção** ou **Profissional** (senha `Admin@123`).
+
+A demo é uma cópia separada do sistema no mesmo VPS, com banco próprio e populado com pacientes, fila de triagem e agenda da semana inventados. Nenhum dado real de paciente aparece nela. Como subir e como recriar: [`deploy/README.md` → Ambiente de demonstração](deploy/README.md#ambiente-de-demonstração-apresentar-ao-vivo-sem-dado-real).
+
+**Roteiro sugerido (cerca de 6 min):**
+
+1. **Painel** (Recepção): fila de triagem e agenda de hoje.
+2. **+ Link de anamnese**: gere o link e abra no celular. Preencha como se fosse a paciente.
+3. **Triagem**: a solicitação acabou de chegar. Abra como Admin ou Profissional, veja a anamnese e o IMC e **agende**. A mensagem com a data sai pronta para o WhatsApp.
+4. **Agenda**: o novo horário aparece, sem colisão com os outros. Marque um atendimento como realizado e informe o valor.
+5. **Paciente**: histórico de anamneses e galeria de mídia. Suba uma foto de "antes" na hora.
+6. **Triagem → Recusadas**: exemplo de recusa por contraindicação (gestante).
+7. **LGPD**: anonimização da paciente.
+
 ## Fluxo de entrada (o coração do produto)
 
 A cliente demonstra interesse → a clínica envia um **link de anamnese sem login** → a própria paciente **informa o procedimento de interesse** e **preenche seus dados + a anamnese** → o sistema abre uma **Solicitação de atendimento** → a recepção/profissional faz a **triagem** e decide: **agendar** (mensagem direta com a data) ou **recusar** (motivo).
@@ -18,7 +36,7 @@ A cliente demonstra interesse → a clínica envia um **link de anamnese sem log
 | `CRM Clinica de Estetica - Apresentacao para Cliente.pptx/.pdf` | Apresentação do projeto para o cliente (v1.1, fluxo revisado). |
 | `backend/` | **API .NET 8** (Clean Architecture) — Fase 1 implementada e testada. Ver `backend/README-backend.md`. |
 | `frontend/` | **App React + Vite + TypeScript** — Fase 1 implementada. Ver `frontend/README.md`. |
-| `deploy/` | Deploy de produção (VPS único, Docker Compose: Postgres + API + Caddy/HTTPS). Ver `deploy/README.md`. |
+| `deploy/` | Deploy de produção (VPS único, Docker Compose: Postgres + API + Caddy/HTTPS) e ambiente de **demonstração** opcional (`docker-compose.demo.yml`, `demo-reset.sh`). Ver `deploy/README.md`. |
 | `.github/workflows/ci.yml` | CI (GitHub Actions): build + testes do backend (com Postgres) e build do frontend. |
 
 ## Status

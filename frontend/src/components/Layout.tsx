@@ -4,6 +4,7 @@ import { useAuth } from '../auth/AuthContext'
 import { TrocarSenhaModal } from './TrocarSenhaModal'
 import type { Papel } from '../api/types'
 import { iniciais } from '../lib/format'
+import { ehDemo } from '../lib/ambiente'
 
 interface ItemMenu {
   para: string
@@ -97,6 +98,11 @@ export function Layout() {
             <span>{usuario?.nome}</span>
           </div>
         </header>
+        {ehDemo && (
+          <div className="demo-banner" role="note">
+            Ambiente de demonstração · todos os dados são fictícios e são recriados periodicamente
+          </div>
+        )}
         <main className="content">
           <Outlet />
         </main>
