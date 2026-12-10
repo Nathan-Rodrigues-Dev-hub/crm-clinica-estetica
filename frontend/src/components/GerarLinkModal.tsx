@@ -72,7 +72,7 @@ export function GerarLinkModal({ aberto, onFechar }: { aberto: boolean; onFechar
   // QR code para a paciente escanear da tela (na recepção ou numa apresentação).
   useEffect(() => {
     if (!urlCompleta) { setQr(null); setMostrarQr(false); return }
-    QRCode.toDataURL(urlCompleta, { width: 480, margin: 1, color: { dark: '#2b2620', light: '#ffffff' } })
+    QRCode.toDataURL(urlCompleta, { width: 480, margin: 1, color: { dark: '#3B302D', light: '#ffffff' } })
       .then(setQr)
       .catch(() => setQr(null))
   }, [urlCompleta])

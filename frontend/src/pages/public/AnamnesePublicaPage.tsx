@@ -232,7 +232,7 @@ export function AnamnesePublicaPage() {
 
         {etapa === 'invalido' && (
           <div className="card intake-ok">
-            <div className="ok-mark" style={{ background: 'var(--err-bg)', color: 'var(--err)' }}>✕</div>
+            <div className="ok-mark" style={{ color: 'var(--err)' }}>✕</div>
             <h2>Link indisponível</h2>
             <p className="muted">{abertura?.motivo ?? (erro || 'Este link é inválido, expirou ou já foi utilizado.')}</p>
             <p className="muted">Entre em contato com a clínica para receber um novo link.</p>
@@ -334,7 +334,7 @@ export function AnamnesePublicaPage() {
             <h2>Recebemos seus dados!</h2>
             <p className="muted" style={{ maxWidth: 420, margin: '8px auto 0' }}>{resultado.mensagem}</p>
             {resultado.imc != null && (
-              <p style={{ marginTop: 16 }}>Seu IMC calculado: <strong style={{ color: 'var(--rose-dark)' }}>{resultado.imc}</strong></p>
+              <p style={{ marginTop: 16 }}>Seu IMC calculado: <strong style={{ color: 'var(--ink)' }}>{resultado.imc}</strong></p>
             )}
           </div>
         )}

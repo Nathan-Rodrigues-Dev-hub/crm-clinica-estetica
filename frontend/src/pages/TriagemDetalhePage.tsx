@@ -245,7 +245,7 @@ function MensagemModal({ sol, resultado, onFechar }: {
   return (
     <Modal aberto titulo="Mensagem para a paciente" onFechar={onFechar}>
       <p className="muted" style={{ marginBottom: 12 }}>No MVP, o envio é manual. Copie ou abra direto no WhatsApp:</p>
-      <div className="card" style={{ background: 'var(--rose-bg)', marginBottom: 14 }}>{resultado.mensagemParaPaciente}</div>
+      <div className="alert" style={{ marginBottom: 14 }}>{resultado.mensagemParaPaciente}</div>
       <div className="row">
         <a className="btn btn-success" href={linkWhatsApp(sol.telefone, resultado.mensagemParaPaciente)} target="_blank" rel="noreferrer">Abrir no WhatsApp</a>
         <button className="btn btn-soft" onClick={copiar}>Copiar mensagem</button>

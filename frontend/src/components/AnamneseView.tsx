@@ -41,7 +41,7 @@ export function AnamneseView({ a }: { a: AnamneseDetalhe }) {
       <div className="grid grid-4" style={{ marginBottom: 18 }}>
         <div className="stat"><div className="stat-label">Peso</div><strong>{a.peso ? `${a.peso} kg` : '—'}</strong></div>
         <div className="stat"><div className="stat-label">Altura</div><strong>{a.altura ? `${a.altura} m` : '—'}</strong></div>
-        <div className="stat"><div className="stat-label">IMC</div><strong style={{ color: 'var(--rose-dark)' }}>{a.imc ?? '—'}</strong></div>
+        <div className="stat"><div className="stat-label">IMC</div><strong style={{ color: 'var(--ink)' }}>{a.imc ?? '—'}</strong></div>
         <div className="stat"><div className="stat-label">Pressão arterial</div><strong>{a.pressaoArterial ?? 'Aferir na clínica'}</strong></div>
       </div>
 

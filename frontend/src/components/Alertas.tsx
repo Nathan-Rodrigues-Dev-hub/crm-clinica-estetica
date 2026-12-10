@@ -12,8 +12,8 @@ export function SeloAlertas({ impede, atencao }: { impede?: number | null; atenc
   if (!impede && !atencao) return null
   return (
     <span className="selo-alertas">
-      {!!impede && <span className="selo selo-impede"><AlertOctagon size={13} aria-hidden /> {impede} impede</span>}
-      {!!atencao && <span className="selo selo-atencao"><AlertTriangle size={13} aria-hidden /> {atencao} atenção</span>}
+      {!!impede && <span className="selo selo-impede">{impede} impede</span>}
+      {!!atencao && <span className="selo selo-atencao">{atencao} atenção</span>}
     </span>
   )
 }
