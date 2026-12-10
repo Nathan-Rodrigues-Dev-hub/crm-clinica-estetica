@@ -6,7 +6,9 @@ CRM para clínicas de estética. Digitaliza a operação: captação da paciente
 
 ## Demonstração ao vivo
 
-> 🔗 **Demo:** `https://crm-clinica-demo.onrender.com` *(troque pelo endereço real depois do primeiro deploy)*. Os dados são 100% fictícios e recriados a cada reinício. Se a demo estiver "dormindo", o primeiro acesso leva cerca de 1 minuto.
+> 🔗 **Demo:** [crm-clinica-demo.onrender.com](https://crm-clinica-demo.onrender.com) · **Ficha do QR code (sem login):** [crm-clinica-demo.onrender.com/anamnese/c/essenza](https://crm-clinica-demo.onrender.com/anamnese/c/essenza?origem=qrcode)
+>
+> Os dados são 100% fictícios e recriados a cada reinício. Se a demo estiver "dormindo", o primeiro acesso leva cerca de 1 minuto.
 >
 > Na tela de login, entre com um clique como **Admin**, **Recepção** ou **Profissional** (senha `Admin@123`).
 
