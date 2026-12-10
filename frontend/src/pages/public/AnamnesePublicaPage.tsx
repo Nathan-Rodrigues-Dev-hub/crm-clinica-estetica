@@ -7,6 +7,26 @@ import { Spinner } from '../../components/Spinner'
 import { PERGUNTAS_ANAMNESE, SimNaoToggle } from '../../lib/anamneseQuestionario'
 import { MARCA_MONOGRAMA, MARCA_NOME } from '../../lib/marca'
 import type { AberturaLinkDto, IntakeResultado, RespostasAnamnese } from '../../api/types'
+import { CampoDataNascimento } from '../../components/CampoDataNascimento'
+
+/** Aceita "1,70" ou "1.70" (teclado brasileiro usa vírgula). */
+function paraNumero(v: string): number | null {
+  const n = Number(v.replace(',', '.'))
+  return v.trim() && Number.isFinite(n) ? n : null
+}
+
+function mascararCpf(v: string): string {
+  const d = v.replace(/\D/g, '').slice(0, 11)
+  return d.replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})\.(\d{3})(\d)/, '$1.$2.$3').replace(/\.(\d{3})(\d{1,2})$/, '.$1-$2')
+}
+
+function mascararTelefone(v: string): string {
+  const d = v.replace(/\D/g, '').slice(0, 11)
+  if (d.length <= 2) return d.length ? `(${d}` : ''
+  if (d.length <= 6) return `(${d.slice(0, 2)}) ${d.slice(2)}`
+  if (d.length <= 10) return `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`
+  return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`
+}
 
 type Etapa = 'carregando' | 'invalido' | 'procedimento' | 'formulario' | 'concluido'
 
@@ -189,8 +209,8 @@ export function AnamnesePublicaPage() {
           redeSocial: null,
         },
         anamnese: {
-          peso: peso ? Number(peso) : null,
-          altura: altura ? Number(altura) : null,
+          peso: paraNumero(peso),
+          altura: paraNumero(altura),
           motivoEstetico: motivo.trim() || null,
           aceiteDeclaracao: aceite,
           consentimentoDadosSaude: consentimento,
@@ -284,28 +304,28 @@ export function AnamnesePublicaPage() {
           <>
             <div className="card">
               <h2 style={{ marginBottom: 16 }}>Seus dados</h2>
-              <Field label="Nome completo"><input value={dados.nome} onChange={(e) => setDados({ ...dados, nome: e.target.value })} /></Field>
+              <Field label="Nome completo"><input value={dados.nome} autoComplete="name" autoCapitalize="words" onChange={(e) => setDados({ ...dados, nome: e.target.value })} /></Field>
               <div className="form-row">
-                <Field label="CPF (opcional)"><input value={dados.cpf} onChange={(e) => setDados({ ...dados, cpf: e.target.value })} placeholder="000.000.000-00" /></Field>
-                <Field label="Telefone / WhatsApp"><input value={dados.telefone} onChange={(e) => setDados({ ...dados, telefone: e.target.value })} placeholder="(11) 99999-0000" /></Field>
+                <Field label="CPF (opcional)"><input value={dados.cpf} inputMode="numeric" maxLength={14} onChange={(e) => setDados({ ...dados, cpf: mascararCpf(e.target.value) })} placeholder="000.000.000-00" /></Field>
+                <Field label="Telefone / WhatsApp"><input type="tel" inputMode="tel" autoComplete="tel-national" maxLength={15} value={dados.telefone} onChange={(e) => setDados({ ...dados, telefone: mascararTelefone(e.target.value) })} placeholder="(11) 99999-0000" /></Field>
               </div>
               <div className="form-row">
-                <Field label="Data de nascimento"><input type="date" value={dados.dataNascimento} onChange={(e) => setDados({ ...dados, dataNascimento: e.target.value })} /></Field>
+                <Field label="Data de nascimento"><CampoDataNascimento value={dados.dataNascimento} onChange={(iso) => setDados({ ...dados, dataNascimento: iso })} /></Field>
                 <Field label="Sexo">
                   <select value={dados.sexo} onChange={(e) => setDados({ ...dados, sexo: e.target.value })}>
                     <option value="">—</option><option value="F">Feminino</option><option value="M">Masculino</option><option value="Outro">Outro</option>
                   </select>
                 </Field>
               </div>
-              <Field label="Endereço"><input value={dados.endereco} onChange={(e) => setDados({ ...dados, endereco: e.target.value })} /></Field>
+              <Field label="Endereço"><input value={dados.endereco} autoComplete="street-address" onChange={(e) => setDados({ ...dados, endereco: e.target.value })} /></Field>
             </div>
 
             <div className="card" style={{ marginTop: 18 }}>
               <h2 style={{ marginBottom: 6 }}>Anamnese</h2>
               <p className="muted" style={{ marginBottom: 16 }}>Peso e altura calculam seu IMC automaticamente. A pressão arterial é aferida na clínica.</p>
               <div className="form-row">
-                <Field label="Peso (kg)" hint="Entre 1 e 500 kg."><input type="number" min={1} max={500} step="0.1" value={peso} onChange={(e) => setPeso(e.target.value)} placeholder="68" /></Field>
-                <Field label="Altura (m)" hint="Em metros — ex.: 1,70 (não em cm)."><input type="number" min={0.5} max={2.5} step="0.01" value={altura} onChange={(e) => setAltura(e.target.value)} placeholder="1.70" /></Field>
+                <Field label="Peso (kg)" hint="Entre 1 e 500 kg."><input type="text" inputMode="decimal" value={peso} onChange={(e) => setPeso(e.target.value.replace(/[^\d.,]/g, ''))} placeholder="68" /></Field>
+                <Field label="Altura (m)" hint="Em metros — ex.: 1,70 (não em cm)."><input type="text" inputMode="decimal" value={altura} onChange={(e) => setAltura(e.target.value.replace(/[^\d.,]/g, ''))} placeholder="1,70" /></Field>
               </div>
 
               <div className="section-title">Questionário de saúde</div>
@@ -322,8 +342,9 @@ export function AnamnesePublicaPage() {
                         <input
                           placeholder={q.detalheLabel}
                           value={(respostas[q.detalhe] as string | number | undefined) ?? ''}
-                          onChange={(e) => setResp(q.detalhe!, q.detalhe === 'semanasGestacao' ? Number(e.target.value) : e.target.value)}
-                          type={q.detalhe === 'semanasGestacao' ? 'number' : 'text'}
+                          onChange={(e) => setResp(q.detalhe!, q.detalhe === 'semanasGestacao' ? (e.target.value.replace(/\D/g, '') ? Number(e.target.value.replace(/\D/g, '').slice(0, 2)) : '') : e.target.value)}
+                          type="text"
+                          inputMode={q.detalhe === 'semanasGestacao' ? 'numeric' : undefined}
                         />
                       </div>
                     )}
@@ -335,7 +356,7 @@ export function AnamnesePublicaPage() {
                 <textarea value={motivo} onChange={(e) => setMotivo(e.target.value)} />
               </Field>
 
-              <label className="checkbox" style={{ marginTop: 8 }}>
+              <label className="checkbox consentimento" style={{ marginTop: 8 }}>
                 <input type="checkbox" checked={aceite} onChange={(e) => setAceite(e.target.checked)} />
                 <span>Declaro que as informações acima são verdadeiras.</span>
               </label>
@@ -349,7 +370,7 @@ export function AnamnesePublicaPage() {
                 </span>
               </label>
 
-              <div className="row" style={{ marginTop: 18, justifyContent: 'space-between' }}>
+              <div className="intake-acoes">
                 <button className="btn btn-ghost" onClick={() => { setEtapa('procedimento'); setErro('') }}>← Voltar</button>
                 <button className="btn btn-primary" onClick={enviar} disabled={enviando}>{enviando ? 'Enviando…' : 'Enviar anamnese'}</button>
               </div>

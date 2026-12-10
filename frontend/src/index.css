@@ -234,6 +234,8 @@ a { color: var(--accent); }
 .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
 .field-label { font-size: 13px; font-weight: 600; color: var(--plum); }
 .field-hint { color: var(--muted); font-size: 12px; }
+.field-error { color: var(--err); font-size: 12px; }
+input[aria-invalid="true"] { border-color: var(--err); }
 
 input, select, textarea {
   font-family: inherit; font-size: 14.5px; color: var(--ink);
@@ -447,6 +449,10 @@ table.data tbody tr:last-child td { border-bottom: none; }
 .sn-btn.sn-on { background: var(--ink); color: #fff; font-weight: 600; }
 .q-item { padding: 12px 0; border-bottom: 1px solid var(--line); }
 .q-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.q-row > span { flex: 1; min-width: 0; line-height: 1.35; }
+.q-row .sn-group { flex-shrink: 0; }
+.sn-btn { min-width: 56px; }
+.intake-acoes { display: flex; justify-content: space-between; gap: 10px; margin-top: 18px; }
 .intake-ok { text-align: center; padding: 30px 10px; }
 .intake-ok .ok-mark { width: 64px; height: 64px; border-radius: 50%; background: var(--glass-strong); box-shadow: var(--glass-shadow); color: var(--ink); display: grid; place-items: center; font-size: 32px; margin: 0 auto 16px; }
 
@@ -548,8 +554,26 @@ a.btn { text-decoration: none; }
 
 /* ------------------------------------------------------------------ LGPD */
 .checkbox.consentimento { display: flex; align-items: flex-start; }
-.checkbox.consentimento input { margin-top: 3px; }
+.checkbox.consentimento input { margin-top: 2px; width: 20px; height: 20px; flex-shrink: 0; }
+.checkbox.consentimento span { line-height: 1.45; }
 .checkbox.consentimento a { color: var(--plum); }
+/* Anamnese pública no celular */
+@media (max-width: 520px) {
+  .intake-brand { margin: 4px 0 18px; }
+  .intake .card { padding: 18px 16px; }
+  .intake .card h2 { font-size: 21px; }
+  .intake .chips { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  .intake .chip { justify-content: flex-start; width: 100%; text-align: left; padding: 10px 16px; min-height: 46px; }
+  .q-row { gap: 10px; }
+  .sn-btn { min-width: 52px; padding: 10px 14px; }
+  .intake-acoes { flex-direction: column-reverse; }
+  .intake-acoes .btn { width: 100%; justify-content: center; }
+}
+@media (max-width: 340px) {
+  .q-row { flex-direction: column; align-items: stretch; }
+  .q-row .sn-group { align-self: flex-start; }
+}
+
 .politica h1 { font-family: var(--font-title); color: var(--plum); font-size: 26px; margin: 0 0 4px; }
 .politica h2 { font-size: 17px; margin: 22px 0 6px; color: var(--plum); }
 .politica p, .politica li { line-height: 1.6; }

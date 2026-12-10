@@ -6,6 +6,7 @@ import { mensagemErro } from '../api/client'
 import { useToast } from '../components/Toast'
 import { formatarCpf, formatarTelefone } from '../lib/format'
 import type { CriarPacienteRequest, DuplicidadeResponse, PacienteDto } from '../api/types'
+import { CampoDataNascimento } from '../components/CampoDataNascimento'
 
 interface Props {
   aberto: boolean
@@ -117,7 +118,7 @@ export function PacienteFormModal({ aberto, paciente, onFechar, onSalvo }: Props
 
       <div className="form-row">
         <Field label="Data de nascimento">
-          <input type="date" value={form.dataNascimento ?? ''} onChange={(e) => set('dataNascimento', e.target.value)} />
+          <CampoDataNascimento value={form.dataNascimento ?? ''} onChange={(iso) => set('dataNascimento', iso)} />
         </Field>
         <Field label="Sexo">
           <select value={form.sexo ?? ''} onChange={(e) => set('sexo', e.target.value)}>
