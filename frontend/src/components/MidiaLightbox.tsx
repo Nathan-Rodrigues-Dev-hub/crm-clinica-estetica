@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Modal } from './Modal'
 import { midiasApi } from '../api/services'
+import { FileText } from 'lucide-react'
 import type { MidiaDto } from '../api/types'
 
 /** Visualização em tela cheia da mídia (foto/vídeo/documento) a partir da galeria. */
@@ -31,7 +32,7 @@ export function MidiaLightbox({ midia, onFechar }: { midia: MidiaDto; onFechar: 
           <video src={url} controls style={{ maxWidth: '100%', maxHeight: '78vh', borderRadius: 'var(--radius)' }} />
         ) : (
           <div style={{ textAlign: 'center' }}>
-            <div style={{ fontSize: 48 }}>📄</div>
+            <FileText size={48} strokeWidth={1.25} />
             <p className="muted">Pré-visualização indisponível para este tipo de arquivo.</p>
             <a className="btn btn-primary" href={url} download={midia.nomeArquivo}>Baixar {midia.nomeArquivo}</a>
           </div>

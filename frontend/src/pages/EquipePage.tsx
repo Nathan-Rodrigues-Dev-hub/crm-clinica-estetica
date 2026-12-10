@@ -6,6 +6,7 @@ import { mensagemErro } from '../api/client'
 import { Badge, Card, EmptyState, Field, PageHeader } from '../components/ui'
 import { Modal } from '../components/Modal'
 import { Spinner } from '../components/Spinner'
+import { UserCog } from 'lucide-react'
 import type { EquipeUsuario, LimiteProfissionaisDto, Papel } from '../api/types'
 
 interface Editando {
@@ -125,7 +126,7 @@ export function EquipePage() {
         {carregando ? (
           <Spinner label="Carregando…" />
         ) : itens.length === 0 ? (
-          <EmptyState icone="👥" titulo="Nenhum usuário" texto="Cadastre o primeiro membro da equipe." />
+          <EmptyState icone={<UserCog size={28} strokeWidth={1.5} />} titulo="Nenhum usuário" texto="Cadastre o primeiro membro da equipe." />
         ) : (
           <div className="table-wrap">
             <table className="data">

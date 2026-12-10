@@ -5,6 +5,7 @@ import { Card, EmptyState, PageHeader } from '../components/ui'
 import { Spinner } from '../components/Spinner'
 import { PacienteFormModal } from './PacienteFormModal'
 import { formatarCpf, formatarTelefone } from '../lib/format'
+import { Search, Users } from 'lucide-react'
 import type { PacienteListItem } from '../api/types'
 
 export function PacientesPage() {
@@ -37,7 +38,8 @@ export function PacientesPage() {
 
       <div className="toolbar">
         <div className="search">
-          <input value={termo} onChange={(e) => setTermo(e.target.value)} placeholder="🔍  Buscar paciente…" />
+          <Search className="search-icon" size={16} strokeWidth={1.75} aria-hidden />
+          <input value={termo} onChange={(e) => setTermo(e.target.value)} placeholder="Buscar por nome, CPF ou telefone" />
         </div>
       </div>
 
@@ -45,7 +47,7 @@ export function PacientesPage() {
         {carregando ? (
           <Spinner label="Buscando…" />
         ) : itens.length === 0 ? (
-          <EmptyState icone="👤" titulo="Nenhum paciente" texto={termo ? 'Nada encontrado para a busca.' : 'Cadastre o primeiro paciente.'} />
+          <EmptyState icone={<Users size={28} strokeWidth={1.5} />} titulo="Nenhum paciente" texto={termo ? 'Nada encontrado para a busca.' : 'Cadastre o primeiro paciente.'} />
         ) : (
           <div className="table-wrap">
             <table className="data">

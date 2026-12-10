@@ -16,10 +16,10 @@ export function Card({ children, className = '', style }: { children: ReactNode;
   return <div className={`card ${className}`} style={style}>{children}</div>
 }
 
-export function EmptyState({ titulo, texto, icone = '∅' }: { titulo: string; texto?: string; icone?: string }) {
+export function EmptyState({ titulo, texto, icone }: { titulo: string; texto?: string; icone?: ReactNode }) {
   return (
     <div className="empty">
-      <div className="empty-icon">{icone}</div>
+      {icone && <div className="empty-icon">{icone}</div>}
       <strong>{titulo}</strong>
       {texto && <p className="muted">{texto}</p>}
     </div>

@@ -6,6 +6,7 @@ import { Badge, Card, EmptyState, Field, PageHeader } from '../components/ui'
 import { Modal } from '../components/Modal'
 import { Spinner } from '../components/Spinner'
 import { formatarData, formatarHora, formatarMoeda, localParaUtcIso } from '../lib/format'
+import { CalendarDays } from 'lucide-react'
 import type { AgendamentoDto, PacienteListItem, ProcedimentoDto, ProfissionalListItem, StatusAgendamento } from '../api/types'
 
 function inicioDoDia(d: Date) { return new Date(d.getFullYear(), d.getMonth(), d.getDate(), 0, 0, 0) }
@@ -69,7 +70,7 @@ export function AgendaPage() {
         {carregando ? (
           <Spinner label="Carregando agenda…" />
         ) : itens.length === 0 ? (
-          <EmptyState icone="📅" titulo="Sem agendamentos" texto="Nenhum agendamento no período/profissional selecionado." />
+          <EmptyState icone={<CalendarDays size={28} strokeWidth={1.5} />} titulo="Sem agendamentos" texto="Nenhum agendamento no período/profissional selecionado." />
         ) : (
           <div className="table-wrap">
             <table className="data">
@@ -88,7 +89,7 @@ export function AgendaPage() {
                 {itens.map((a) => (
                   <tr key={a.id}>
                     <td>
-                      <strong className="mono" style={{ color: 'var(--rose-dark)' }}>{formatarHora(a.inicio)}</strong>
+                      <span className="list-time">{formatarHora(a.inicio)}</span>
                       <div><small className="muted">{formatarData(a.inicio)}</small></div>
                     </td>
                     <td><strong style={{ color: 'var(--plum)' }}>{a.pacienteNome}</strong></td>
@@ -100,7 +101,7 @@ export function AgendaPage() {
                       {a.motivoCancelamento && <div><small className="muted">{a.motivoCancelamento}</small></div>}
                     </td>
                     <td className="text-right">
-                      <div className="row" style={{ justifyContent: 'flex-end', gap: 6 }}>
+                      <div className="row" style={{ justifyContent: 'flex-end', gap: 6, flexWrap: 'nowrap' }}>
                         <button className="btn btn-ghost btn-sm" onClick={() => setValorDe(a)}>Valor</button>
                         {a.status === 'Agendado' && <button className="btn btn-soft btn-sm" onClick={() => setStatusDe(a)}>Status</button>}
                       </div>

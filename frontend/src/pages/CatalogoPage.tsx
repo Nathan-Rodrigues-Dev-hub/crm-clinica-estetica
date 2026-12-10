@@ -7,6 +7,7 @@ import { Badge, Card, EmptyState, Field, PageHeader } from '../components/ui'
 import { Modal } from '../components/Modal'
 import { Spinner } from '../components/Spinner'
 import { formatarMoeda } from '../lib/format'
+import { Sparkles } from 'lucide-react'
 import type { AtualizarProcedimentoRequest, ProcedimentoDto } from '../api/types'
 
 interface Editando {
@@ -86,7 +87,7 @@ export function CatalogoPage() {
         {carregando ? (
           <Spinner label="Carregando…" />
         ) : itens.length === 0 ? (
-          <EmptyState icone="✦" titulo="Catálogo vazio" texto={podeEscrever ? 'Cadastre o primeiro procedimento.' : 'Nenhum procedimento cadastrado.'} />
+          <EmptyState icone={<Sparkles size={28} strokeWidth={1.5} />} titulo="Catálogo vazio" texto={podeEscrever ? 'Cadastre o primeiro procedimento.' : 'Nenhum procedimento cadastrado.'} />
         ) : (
           <div className="table-wrap">
             <table className="data">

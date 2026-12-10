@@ -5,6 +5,7 @@ import { useAuth } from '../auth/AuthContext'
 import { Badge, Card, EmptyState, PageHeader } from '../components/ui'
 import { Spinner } from '../components/Spinner'
 import { formatarDataHora, formatarTelefone, rotuloStatus } from '../lib/format'
+import { Inbox } from 'lucide-react'
 import type { SolicitacaoListItem, StatusSolicitacao } from '../api/types'
 
 const FILTROS: { valor?: StatusSolicitacao; rotulo: string }[] = [
@@ -59,7 +60,7 @@ export function TriagemPage() {
         {carregando ? (
           <Spinner label="Carregando fila…" />
         ) : itens.length === 0 ? (
-          <EmptyState icone="⌛" titulo="Fila vazia" texto="Nenhuma solicitação neste filtro." />
+          <EmptyState icone={<Inbox size={28} strokeWidth={1.5} />} titulo="Fila vazia" texto="Nenhuma solicitação neste filtro." />
         ) : (
           <div className="table-wrap">
             <table className="data">

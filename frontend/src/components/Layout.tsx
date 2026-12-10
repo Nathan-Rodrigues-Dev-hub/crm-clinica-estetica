@@ -5,22 +5,23 @@ import { TrocarSenhaModal } from './TrocarSenhaModal'
 import type { Papel } from '../api/types'
 import { iniciais } from '../lib/format'
 import { ehDemo } from '../lib/ambiente'
+import { CalendarDays, Inbox, KeyRound, LayoutDashboard, LogOut, Menu, Sparkles, UserCog, Users, type LucideIcon } from 'lucide-react'
 import { MARCA_MONOGRAMA, MARCA_NOME } from '../lib/marca'
 
 interface ItemMenu {
   para: string
   rotulo: string
-  icone: string
+  icone: LucideIcon
   papeis?: Papel[]
 }
 
 const MENU: ItemMenu[] = [
-  { para: '/', rotulo: 'Painel', icone: '▦' },
-  { para: '/triagem', rotulo: 'Triagem', icone: '⌛' },
-  { para: '/agenda', rotulo: 'Agenda', icone: '📅' },
-  { para: '/pacientes', rotulo: 'Pacientes', icone: '👤' },
-  { para: '/catalogo', rotulo: 'Catálogo', icone: '✦' },
-  { para: '/equipe', rotulo: 'Equipe', icone: '👥', papeis: ['Admin', 'SuperAdmin'] },
+  { para: '/', rotulo: 'Painel', icone: LayoutDashboard },
+  { para: '/triagem', rotulo: 'Triagem', icone: Inbox },
+  { para: '/agenda', rotulo: 'Agenda', icone: CalendarDays },
+  { para: '/pacientes', rotulo: 'Pacientes', icone: Users },
+  { para: '/catalogo', rotulo: 'Catálogo', icone: Sparkles },
+  { para: '/equipe', rotulo: 'Equipe', icone: UserCog, papeis: ['Admin', 'SuperAdmin'] },
 ]
 
 const PAPEL_ROTULO: Record<Papel, string> = {
@@ -63,7 +64,7 @@ export function Layout() {
               className={({ isActive }) => `nav-item ${isActive ? 'nav-item-active' : ''}`}
               onClick={() => setMenuAberto(false)}
             >
-              <span className="nav-icon">{i.icone}</span>
+              <i.icone className="nav-icon" size={18} strokeWidth={1.75} aria-hidden />
               {i.rotulo}
             </NavLink>
           ))}
@@ -78,10 +79,10 @@ export function Layout() {
             </div>
           </div>
           <button className="btn btn-ghost btn-block" onClick={() => setTrocarSenha(true)}>
-            Trocar senha
+            <KeyRound size={15} strokeWidth={1.75} aria-hidden /> Trocar senha
           </button>
           <button className="btn btn-ghost btn-block" onClick={sair}>
-            Sair
+            <LogOut size={15} strokeWidth={1.75} aria-hidden /> Sair
           </button>
         </div>
       </aside>
@@ -89,15 +90,13 @@ export function Layout() {
       <TrocarSenhaModal aberto={trocarSenha} onFechar={() => setTrocarSenha(false)} />
 
       <div className="main">
-        <header className="topbar">
-          <button className="icon-btn only-mobile" onClick={() => setMenuAberto((v) => !v)} aria-label="Menu">
-            ☰
+        {/* Topo só no celular (menu + marca); no desktop a barra lateral já tem tudo. */}
+        <header className="topbar only-mobile">
+          <button className="icon-btn" onClick={() => setMenuAberto((v) => !v)} aria-label="Menu">
+            <Menu size={20} strokeWidth={1.75} />
           </button>
-          <div className="topbar-title">Painel operacional</div>
-          <div className="topbar-user only-desktop">
-            <span className="avatar avatar-sm">{usuario ? iniciais(usuario.nome) : '?'}</span>
-            <span>{usuario?.nome}</span>
-          </div>
+          <span className="brand-mark brand-mark-sm">{MARCA_MONOGRAMA}</span>
+          <strong className="topbar-title">{MARCA_NOME}</strong>
         </header>
         {ehDemo && (
           <div className="demo-banner" role="note">

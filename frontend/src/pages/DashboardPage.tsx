@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { agendaApi, procedimentosApi, triagemApi } from '../api/services'
 import { useAuth } from '../auth/AuthContext'
 import { Card, PageHeader } from '../components/ui'
+import { ArrowRight, Link2 } from 'lucide-react'
 import { GerarLinkModal } from '../components/GerarLinkModal'
 import { Spinner } from '../components/Spinner'
 import { formatarHora, rotuloStatus } from '../lib/format'
@@ -41,59 +42,47 @@ export function DashboardPage() {
   return (
     <>
       <PageHeader
-        titulo={`Olá, ${usuario?.nome?.split(' ')[0]} 👋`}
+        titulo={`Olá, ${usuario?.nome?.split(' ')[0]}`}
         subtitulo="Aqui está o resumo do dia da clínica."
-        acao={podeGerarLink && <button className="btn btn-primary" onClick={() => setModalLink(true)}>+ Link de anamnese</button>}
+        acao={podeGerarLink && <button className="btn btn-primary" onClick={() => setModalLink(true)}><Link2 size={16} strokeWidth={2} aria-hidden /> Link de anamnese</button>}
       />
 
-      <div className="grid grid-4">
-        <Card>
-          <div className="stat">
-            <div className="stat-icon">⌛</div>
-            <div className="stat-value">{fila.length}</div>
-            <div className="stat-label">Solicitações na fila de triagem</div>
-          </div>
-        </Card>
-        <Card>
-          <div className="stat">
-            <div className="stat-icon">📅</div>
-            <div className="stat-value">{agendaHoje.length}</div>
-            <div className="stat-label">Agendamentos para hoje</div>
-          </div>
-        </Card>
-        <Card>
-          <div className="stat">
-            <div className="stat-icon">✦</div>
-            <div className="stat-value">{procAtivos}</div>
-            <div className="stat-label">Procedimentos ativos</div>
-          </div>
-        </Card>
-        <Card>
-          <div className="stat">
-            <div className="stat-icon">✿</div>
-            <div className="stat-value">{agendaHoje.filter((a) => a.status === 'Realizado').length}</div>
-            <div className="stat-label">Atendimentos concluídos hoje</div>
-          </div>
-        </Card>
+      <div className="stats">
+        <div className="stat">
+          <span className="stat-label">Na fila de triagem</span>
+          <span className="stat-value">{fila.length}</span>
+        </div>
+        <div className="stat">
+          <span className="stat-label">Agendamentos hoje</span>
+          <span className="stat-value">{agendaHoje.length}</span>
+        </div>
+        <div className="stat">
+          <span className="stat-label">Concluídos hoje</span>
+          <span className="stat-value">{agendaHoje.filter((a) => a.status === 'Realizado').length}</span>
+        </div>
+        <div className="stat">
+          <span className="stat-label">Procedimentos ativos</span>
+          <span className="stat-value">{procAtivos}</span>
+        </div>
       </div>
 
-      <div className="grid grid-2" style={{ marginTop: 18 }}>
+      <div className="grid grid-2">
         <Card>
-          <div className="spread" style={{ marginBottom: 12 }}>
+          <div className="spread card-head">
             <h3>Fila de triagem</h3>
-            <Link className="link-btn" to="/triagem">Ver tudo</Link>
+            <Link className="link-quiet" to="/triagem">Ver tudo <ArrowRight size={14} aria-hidden /></Link>
           </div>
           {fila.length === 0 ? (
-            <p className="muted">Nenhuma solicitação pendente. 🎉</p>
+            <p className="muted">Nenhuma solicitação pendente.</p>
           ) : (
-            <div className="stack" style={{ gap: 10 }}>
+            <div className="list">
               {fila.slice(0, 5).map((s) => (
-                <Link key={s.id} to="/triagem" className="row spread" style={{ textDecoration: 'none', color: 'inherit', padding: '8px 0', borderBottom: '1px solid var(--line)' }}>
+                <Link key={s.id} to="/triagem" className="row spread list-row list-row-link">
                   <div className="stack">
-                    <strong style={{ color: 'var(--plum)' }}>{s.pacienteNome}</strong>
+                    <strong className="list-title">{s.pacienteNome}</strong>
                     <small className="muted">{s.procedimentoInteresse}</small>
                   </div>
-                  <span className="badge badge-alerta">{rotuloStatus(s.status)}</span>
+                  <span className={`badge ${s.status === 'EmTriagem' ? 'badge-alerta' : 'badge-neutro'}`}>{rotuloStatus(s.status)}</span>
                 </Link>
               ))}
             </div>
@@ -101,20 +90,20 @@ export function DashboardPage() {
         </Card>
 
         <Card>
-          <div className="spread" style={{ marginBottom: 12 }}>
+          <div className="spread card-head">
             <h3>Agenda de hoje</h3>
-            <Link className="link-btn" to="/agenda">Ver agenda</Link>
+            <Link className="link-quiet" to="/agenda">Ver agenda <ArrowRight size={14} aria-hidden /></Link>
           </div>
           {agendaHoje.length === 0 ? (
             <p className="muted">Nenhum agendamento para hoje.</p>
           ) : (
-            <div className="stack" style={{ gap: 10 }}>
+            <div className="list">
               {agendaHoje.slice(0, 6).map((a) => (
-                <div key={a.id} className="row spread" style={{ padding: '8px 0', borderBottom: '1px solid var(--line)' }}>
+                <div key={a.id} className="row spread list-row">
                   <div className="row" style={{ gap: 12 }}>
-                    <strong className="mono" style={{ color: 'var(--rose-dark)' }}>{formatarHora(a.inicio)}</strong>
+                    <span className="list-time">{formatarHora(a.inicio)}</span>
                     <div className="stack">
-                      <strong style={{ color: 'var(--plum)' }}>{a.pacienteNome}</strong>
+                      <strong className="list-title">{a.pacienteNome}</strong>
                       <small className="muted">{a.procedimentoNome} · {a.profissionalNome}</small>
                     </div>
                   </div>

@@ -7,6 +7,7 @@ import { Field } from './ui'
 import { MidiaThumb } from './MidiaThumb'
 import { MidiaLightbox } from './MidiaLightbox'
 import { formatarData } from '../lib/format'
+import { Image as ImageIcon } from 'lucide-react'
 import type { EtiquetaMidia, MidiaDto, ProcedimentoDto } from '../api/types'
 
 const ETIQUETAS: EtiquetaMidia[] = ['Antes', 'Depois', 'Durante', 'Documento']
@@ -90,7 +91,7 @@ export function MidiaGaleria({ pacienteId }: { pacienteId: string }) {
       {carregando ? (
         <p className="muted">Carregando…</p>
       ) : itens.length === 0 ? (
-        <div className="empty"><div className="empty-icon">🖼️</div><strong>Sem mídias</strong><p className="muted">Envie a primeira foto ou documento.</p></div>
+        <div className="empty"><div className="empty-icon"><ImageIcon size={28} strokeWidth={1.5} /></div><strong>Sem mídias</strong><p className="muted">Envie a primeira foto ou documento.</p></div>
       ) : (
         <div className="midia-grid">
           {itens.map((m) => (
