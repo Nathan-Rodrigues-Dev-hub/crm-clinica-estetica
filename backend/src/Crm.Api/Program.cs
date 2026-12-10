@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.HttpOverrides;
 using System.IdentityModel.Tokens.Jwt;
 using System.Text;
 using System.Threading.RateLimiting;
@@ -62,15 +63,29 @@ builder.Services.AddCors(o => o.AddDefaultPolicy(p =>
     p.WithOrigins(origens).AllowAnyHeader().AllowAnyMethod()));
 
 // ---- Rate limiting (RNF08 — endpoint público de intake) ----
+// Limite POR IP: com o link fixo na bio do Instagram, um limite global deixaria um único robô
+// bloquear todas as clientes de verdade. O IP real vem do X-Forwarded-For posto pelo Caddy (abaixo).
+var intakePorMinuto = builder.Configuration.GetValue("RateLimit:IntakePorMinuto", 10);
 builder.Services.AddRateLimiter(options =>
 {
     options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
-    options.AddFixedWindowLimiter("intake", opt =>
-    {
-        opt.Window = TimeSpan.FromMinutes(1);
-        opt.PermitLimit = 10;
-        opt.QueueLimit = 0;
-    });
+    options.AddPolicy("intake", ctx => RateLimitPartition.GetFixedWindowLimiter(
+        ctx.Connection.RemoteIpAddress?.ToString() ?? "sem-ip",
+        _ => new FixedWindowRateLimiterOptions
+        {
+            Window = TimeSpan.FromMinutes(1),
+            PermitLimit = intakePorMinuto,
+            QueueLimit = 0
+        }));
+});
+
+// A API só é exposta atrás do Caddy (docker-compose), que sobrescreve o X-Forwarded-For com o IP do cliente.
+builder.Services.Configure<ForwardedHeadersOptions>(o =>
+{
+    o.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
+    o.ForwardLimit = 1;
+    o.KnownNetworks.Clear();
+    o.KnownProxies.Clear();
 });
 
 // ---- Swagger com suporte a JWT ----
@@ -95,6 +110,7 @@ var app = builder.Build();
 
 // Catch-all de exceções não tratadas → ProblemDetails + logging estruturado (deve ser o primeiro middleware).
 app.UseMiddleware<ExceptionHandlingMiddleware>();
+app.UseForwardedHeaders();
 
 if (app.Environment.IsDevelopment())
 {

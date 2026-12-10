@@ -46,6 +46,7 @@ public class FluxoIntegracaoTests
             altura = 1.75m,
             motivoEstetico = "Melhorar a pele",
             aceiteDeclaracao = true,
+            consentimentoDadosSaude = true,
             respostas = new { tabagismo = false, gestante = false, possuiAlergia = false }
         }
     };

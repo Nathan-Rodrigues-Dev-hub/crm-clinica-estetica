@@ -5,7 +5,7 @@ import { TrocarSenhaModal } from './TrocarSenhaModal'
 import type { Papel } from '../api/types'
 import { iniciais } from '../lib/format'
 import { ehDemo } from '../lib/ambiente'
-import { CalendarDays, Inbox, KeyRound, LayoutDashboard, LogOut, Menu, Sparkles, UserCog, Users, type LucideIcon } from 'lucide-react'
+import { CalendarDays, Inbox, Megaphone, KeyRound, LayoutDashboard, LogOut, Menu, Sparkles, UserCog, Users, type LucideIcon } from 'lucide-react'
 import { MARCA_MONOGRAMA, MARCA_NOME } from '../lib/marca'
 
 interface ItemMenu {
@@ -21,6 +21,7 @@ const MENU: ItemMenu[] = [
   { para: '/agenda', rotulo: 'Agenda', icone: CalendarDays },
   { para: '/pacientes', rotulo: 'Pacientes', icone: Users },
   { para: '/catalogo', rotulo: 'Catálogo', icone: Sparkles },
+  { para: '/divulgacao', rotulo: 'Divulgação', icone: Megaphone },
   { para: '/equipe', rotulo: 'Equipe', icone: UserCog, papeis: ['Admin', 'SuperAdmin'] },
 ]
 

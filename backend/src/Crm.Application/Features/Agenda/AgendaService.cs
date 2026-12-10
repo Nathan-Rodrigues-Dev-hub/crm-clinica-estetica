@@ -60,7 +60,7 @@ public class AgendaService
         return Result.Ok(new AgendamentoDto(
             ag.Id, paciente.Id, paciente.Nome, profissional.Id, profissional.Nome,
             procedimento.Id, procedimento.Nome, ag.Inicio, ag.Fim, ag.Status,
-            ag.ValorCobrado, ag.Observacao, ag.MotivoCancelamento, ag.SolicitacaoAtendimentoId));
+            ag.ValorCobrado, ag.Observacao, ag.MotivoCancelamento, ag.SolicitacaoAtendimentoId, paciente.Telefone));
     }
 
     public async Task<Result<List<AgendamentoDto>>> ListarAsync(Guid? profissionalId, DateTime? de, DateTime? ate, CancellationToken ct = default)
@@ -79,7 +79,7 @@ public class AgendaService
                 a.UsuarioProfissionalId, a.UsuarioProfissional!.Nome,
                 a.ProcedimentoId, a.Procedimento!.Nome,
                 a.Inicio, a.Fim, a.Status, a.ValorCobrado, a.Observacao, a.MotivoCancelamento,
-                a.SolicitacaoAtendimentoId))
+                a.SolicitacaoAtendimentoId, a.Paciente.Telefone))
             .ToListAsync(ct);
 
         return Result.Ok(itens);
@@ -116,7 +116,7 @@ public class AgendaService
         return Result.Ok(new AgendamentoDto(
             ag.Id, ag.PacienteId, ag.Paciente!.Nome, ag.UsuarioProfissionalId, ag.UsuarioProfissional!.Nome,
             ag.ProcedimentoId, ag.Procedimento!.Nome, ag.Inicio, ag.Fim, ag.Status,
-            ag.ValorCobrado, ag.Observacao, ag.MotivoCancelamento, ag.SolicitacaoAtendimentoId));
+            ag.ValorCobrado, ag.Observacao, ag.MotivoCancelamento, ag.SolicitacaoAtendimentoId, ag.Paciente.Telefone));
     }
 
     /// <summary>Normaliza para UTC (assume UTC quando o Kind não é informado).</summary>

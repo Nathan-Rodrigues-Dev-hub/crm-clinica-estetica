@@ -534,3 +534,23 @@ table.data tbody tr:last-child td { border-bottom: none; }
   .modal-body { padding: 20px 20px max(20px, env(safe-area-inset-bottom)); }
   @keyframes pop { from { opacity: 0; transform: translateY(24px); } }
 }
+
+/* ------------------------------------------------------------------ divulgação (link fixo, QR, origens) */
+.canais { display: flex; flex-direction: column; gap: 12px; margin-top: 6px; }
+.canal { display: flex; gap: 12px; align-items: flex-end; padding: 12px; border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.canal > div { flex: 1; min-width: 0; }
+.canal input { margin-top: 6px; width: 100%; }
+.barra-wrap { display: flex; align-items: center; gap: 10px; }
+.barra { height: 10px; min-width: 4px; border-radius: 999px; background: var(--rose-dark); }
+
+/* Botão que é link (<a className="btn">): sem sublinhado. */
+a.btn { text-decoration: none; }
+
+/* ------------------------------------------------------------------ LGPD */
+.checkbox.consentimento { display: flex; align-items: flex-start; }
+.checkbox.consentimento input { margin-top: 3px; }
+.checkbox.consentimento a { color: var(--plum); }
+.politica h1 { font-family: var(--font-title); color: var(--plum); font-size: 26px; margin: 0 0 4px; }
+.politica h2 { font-size: 17px; margin: 22px 0 6px; color: var(--plum); }
+.politica p, .politica li { line-height: 1.6; }
+.politica ul { padding-left: 20px; margin: 6px 0; }

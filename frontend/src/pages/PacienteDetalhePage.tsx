@@ -10,6 +10,7 @@ import { MidiaGaleria } from '../components/MidiaGaleria'
 import { DetalheAnamnese } from '../components/DetalheAnamnese'
 import { AnamneseManualForm } from '../components/AnamneseManualForm'
 import { PacienteFormModal } from './PacienteFormModal'
+import { LgpdPaciente } from '../components/LgpdPaciente'
 import { formatarCpf, formatarData, formatarTelefone } from '../lib/format'
 import type { PacienteDto } from '../api/types'
 
@@ -20,6 +21,7 @@ export function PacienteDetalhePage() {
   const { temPapel } = useAuth()
   const podeVerMidia = temPapel('Admin', 'Profissional', 'SuperAdmin')
   const podeVerAnamnese = temPapel('Admin', 'Profissional', 'SuperAdmin')
+  const ehAdmin = temPapel('Admin', 'SuperAdmin')
 
   const [paciente, setPaciente] = useState<PacienteDto | null>(null)
   const [carregando, setCarregando] = useState(true)
@@ -79,6 +81,12 @@ export function PacienteDetalhePage() {
           </Card>
         )}
       </div>
+
+      {ehAdmin && (
+        <div style={{ marginTop: 18 }}>
+          <LgpdPaciente paciente={paciente} onAnonimizado={carregar} />
+        </div>
+      )}
 
       <PacienteFormModal aberto={editar} paciente={paciente} onFechar={() => setEditar(false)} onSalvo={(p) => setPaciente(p)} />
       {podeVerAnamnese && (

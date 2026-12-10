@@ -10,7 +10,9 @@ import { EquipePage } from './pages/EquipePage'
 import { TriagemPage } from './pages/TriagemPage'
 import { TriagemDetalhePage } from './pages/TriagemDetalhePage'
 import { AgendaPage } from './pages/AgendaPage'
+import { DivulgacaoPage } from './pages/DivulgacaoPage'
 import { AnamnesePublicaPage } from './pages/public/AnamnesePublicaPage'
+import { PrivacidadePage } from './pages/public/PrivacidadePage'
 import { NaoEncontradaPage } from './pages/NaoEncontradaPage'
 
 export function App() {
@@ -19,6 +21,9 @@ export function App() {
       {/* Público (sem login, isolado da área autenticada) */}
       <Route path="/login" element={<LoginPage />} />
       <Route path="/anamnese/:token" element={<AnamnesePublicaPage />} />
+      {/* Link fixo da clínica (bio do Instagram, QR code): /anamnese/c/essenza?origem=instagram */}
+      <Route path="/anamnese/c/:codigo" element={<AnamnesePublicaPage />} />
+      <Route path="/privacidade" element={<PrivacidadePage />} />
 
       {/* Área autenticada */}
       <Route element={<RequireAuth />}>
@@ -29,6 +34,7 @@ export function App() {
           <Route path="/pacientes" element={<PacientesPage />} />
           <Route path="/pacientes/:id" element={<PacienteDetalhePage />} />
           <Route path="/catalogo" element={<CatalogoPage />} />
+          <Route path="/divulgacao" element={<DivulgacaoPage />} />
         </Route>
       </Route>
 

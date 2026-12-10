@@ -36,6 +36,15 @@ public interface IClock
     DateTime UtcNow { get; }
 }
 
+/// <summary>Nomes das ações gravadas na trilha de auditoria.</summary>
+public static class AcoesAuditoria
+{
+    public const string AcessoAnamnese = "AcessoAnamnese";
+    public const string AcessoFotos = "AcessoFotos";
+    public const string ExportacaoLGPD = "ExportacaoLGPD";
+    public const string AnonimizacaoLGPD = "AnonimizacaoLGPD";
+}
+
 /// <summary>Registro de trilha de auditoria (LGPD).</summary>
 public interface IAuditLogger
 {

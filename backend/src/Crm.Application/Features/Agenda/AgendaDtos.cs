@@ -16,4 +16,4 @@ public record AgendamentoDto(
     Guid ProcedimentoId, string ProcedimentoNome,
     DateTime Inicio, DateTime Fim, StatusAgendamento Status,
     decimal? ValorCobrado, string? Observacao, string? MotivoCancelamento,
-    Guid? SolicitacaoAtendimentoId);
+    Guid? SolicitacaoAtendimentoId, string? PacienteTelefone);

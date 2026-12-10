@@ -30,6 +30,12 @@ public class Anamnese : BaseEntity
     public bool AceiteDeclaracao { get; set; }
     public DateTime? DataHoraAceite { get; set; }
 
+    /// <summary>LGPD art. 11, I — consentimento específico e destacado para tratar dado de saúde.</summary>
+    public bool ConsentimentoDadosSaude { get; set; }
+    public DateTime? DataHoraConsentimento { get; set; }
+    /// <summary>Versão do termo/política aceita (para saber o que a paciente leu na época).</summary>
+    public string? VersaoTermo { get; set; }
+
     public RespostasAnamnese Respostas { get; set; } = new();
 
     /// <summary>RN02 — IMC = Peso(kg) / (Altura(m))². Recalcula e persiste em Imc.</summary>

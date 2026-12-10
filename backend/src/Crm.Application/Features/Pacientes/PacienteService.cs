@@ -13,9 +13,11 @@ public class PacienteService
     private readonly IAppDbContext _db;
     private readonly ICurrentUser _user;
     private readonly IClock _clock;
+    private readonly IAuditLogger _audit;
 
-    public PacienteService(IAppDbContext db, ICurrentUser user, IClock clock)
+    public PacienteService(IAppDbContext db, ICurrentUser user, IClock clock, IAuditLogger audit)
     {
+        _audit = audit;
         _db = db;
         _user = user;
         _clock = clock;
@@ -123,8 +125,12 @@ public class PacienteService
             .Where(a => a.PacienteId == pacienteId && a.ClinicaId == _user.ClinicaId)
             .OrderByDescending(a => a.DataPreenchimento)
             .Select(a => new AnamneseDetalhe(a.Id, a.DataPreenchimento, a.Peso, a.Altura, a.Imc,
-                a.PressaoArterial, a.MotivoEstetico, a.AceiteDeclaracao, a.Respostas))
+                a.PressaoArterial, a.MotivoEstetico, a.AceiteDeclaracao, a.Respostas,
+                a.ConsentimentoDadosSaude, a.DataHoraConsentimento))
             .ToListAsync(ct);
+
+        // RF36 — trilha de quem abriu o histórico clínico.
+        await _audit.RegistrarAsync(AcoesAuditoria.AcessoAnamnese, nameof(Paciente), pacienteId, "Ficha do paciente", ct);
 
         return Result.Ok(itens);
     }
@@ -151,6 +157,9 @@ public class PacienteService
             MotivoEstetico = req.MotivoEstetico?.Trim(),
             AceiteDeclaracao = req.AceiteDeclaracao,
             DataHoraAceite = req.AceiteDeclaracao ? _clock.UtcNow : null,
+            ConsentimentoDadosSaude = req.ConsentimentoDadosSaude,
+            DataHoraConsentimento = req.ConsentimentoDadosSaude ? _clock.UtcNow : null,
+            VersaoTermo = req.ConsentimentoDadosSaude ? TermoLgpd.VersaoAtual : null,
             Respostas = req.Respostas ?? new RespostasAnamnese()
         };
         anamnese.RecalcularImc();
@@ -158,7 +167,8 @@ public class PacienteService
         await _db.SaveChangesAsync(ct);
 
         return Result.Ok(new AnamneseDetalhe(anamnese.Id, anamnese.DataPreenchimento, anamnese.Peso, anamnese.Altura, anamnese.Imc,
-            anamnese.PressaoArterial, anamnese.MotivoEstetico, anamnese.AceiteDeclaracao, anamnese.Respostas));
+            anamnese.PressaoArterial, anamnese.MotivoEstetico, anamnese.AceiteDeclaracao, anamnese.Respostas,
+            anamnese.ConsentimentoDadosSaude, anamnese.DataHoraConsentimento));
     }
 
     /// <summary>RF08 — avisar sobre possível duplicidade por CPF ou telefone antes de criar.</summary>

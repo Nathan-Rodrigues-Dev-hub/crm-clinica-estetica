@@ -60,8 +60,19 @@ public static class DemoSeeder
         Console.WriteLine("[DemoSeeder] Dados de atendimento da demo apagados para serem recriados.");
     }
 
+    public const string CodigoPublicoDemo = "essenza";
+
     public static async Task SeedAsync(AppDbContext db, Clinica clinica)
     {
+        // Link fixo da demo (/anamnese/c/essenza): é o que o QR code da apresentação abre.
+        if (string.IsNullOrEmpty(clinica.CodigoPublico) || !clinica.LinkPublicoAtivo)
+        {
+            var codigoEmUso = await db.Clinicas.AnyAsync(c => c.CodigoPublico == CodigoPublicoDemo && c.Id != clinica.Id);
+            clinica.CodigoPublico ??= codigoEmUso ? null : CodigoPublicoDemo;
+            clinica.LinkPublicoAtivo = clinica.CodigoPublico is not null;
+            await db.SaveChangesAsync();
+        }
+
         if (await db.Pacientes.AnyAsync()) return;
 
         var procs = await db.Procedimentos.Where(p => p.ClinicaId == clinica.Id && p.Ativo).ToListAsync();

@@ -4,7 +4,7 @@ import { triagemApi } from '../api/services'
 import { useAuth } from '../auth/AuthContext'
 import { Badge, Card, EmptyState, PageHeader } from '../components/ui'
 import { Spinner } from '../components/Spinner'
-import { formatarDataHora, formatarTelefone, rotuloStatus } from '../lib/format'
+import { formatarDataHora, formatarTelefone, rotuloOrigem, rotuloStatus } from '../lib/format'
 import { Inbox, Lock } from 'lucide-react'
 import { SeloAlertas } from '../components/Alertas'
 import type { SolicitacaoListItem, StatusSolicitacao } from '../api/types'
@@ -79,6 +79,7 @@ export function TriagemPage() {
                   <th>Paciente</th>
                   <th>Procedimento de interesse</th>
                   <th>Telefone</th>
+                  <th>Origem</th>
                   <th>Recebida em</th>
                   <th>Status</th>
                   {podeVerDetalhe && <th>Alertas</th>}
@@ -95,6 +96,7 @@ export function TriagemPage() {
                     <td><strong style={{ color: 'var(--plum)' }}>{s.pacienteNome}</strong></td>
                     <td>{s.procedimentoInteresse}</td>
                     <td>{formatarTelefone(s.telefone)}</td>
+                    <td><Badge texto={rotuloOrigem(s.origem)} tom={s.viaLinkPublico ? 'info' : 'neutro'} /></td>
                     <td>{formatarDataHora(s.dataEnvio)}</td>
                     <td><Badge texto={rotuloStatus(s.status)} tom={tomStatus(s.status)} /></td>
                     {podeVerDetalhe && <td><SeloAlertas impede={s.qtdImpedimentos} atencao={s.qtdAtencao} /></td>}

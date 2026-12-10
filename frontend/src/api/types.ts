@@ -124,6 +124,9 @@ export interface SolicitacaoListItem {
   procedimentoInteresse: string
   status: StatusSolicitacao
   dataEnvio: string
+  /** instagram, anuncio, qrcode, whatsapp, direto (link fixo sem origem) ou equipe (link enviado pela equipe). */
+  origem: string | null
+  viaLinkPublico: boolean
   /** Alertas de contraindicação (#54). Nulos para a Recepção, que não vê dado clínico. */
   qtdImpedimentos?: number | null
   qtdAtencao?: number | null
@@ -180,6 +183,8 @@ export interface AnamneseDetalhe {
   motivoEstetico: string | null
   aceiteDeclaracao: boolean
   respostas: RespostasAnamnese
+  consentimentoDadosSaude: boolean
+  dataHoraConsentimento: string | null
 }
 
 export interface CriarAnamneseManualRequest {
@@ -190,6 +195,7 @@ export interface CriarAnamneseManualRequest {
   motivoEstetico?: string | null
   aceiteDeclaracao: boolean
   respostas: RespostasAnamnese
+  consentimentoDadosSaude?: boolean
 }
 
 export interface SolicitacaoDetalhe {
@@ -237,6 +243,7 @@ export interface AgendamentoDto {
   status: StatusAgendamento
   valorCobrado: number | null
   observacao: string | null
+  pacienteTelefone: string | null
   motivoCancelamento: string | null
   solicitacaoAtendimentoId: string | null
 }
@@ -290,4 +297,50 @@ export interface IntakeResultado {
   pacienteId: string
   imc: number | null
   mensagem: string
+}
+
+// ---- Link fixo da clínica e painel de origens ----
+export interface LinkPorCanal {
+  origem: string
+  rotulo: string
+  url: string
+}
+
+export interface LinkPublicoDto {
+  codigo: string | null
+  ativo: boolean
+  url: string | null
+  canais: LinkPorCanal[]
+}
+
+export interface OrigemResumo {
+  origem: string
+  total: number
+  agendadas: number
+  recusadas: number
+  emAberto: number
+  taxaAgendamento: number
+}
+
+export interface RelatorioOrigensDto {
+  de: string
+  ate: string
+  total: number
+  agendadas: number
+  origens: OrigemResumo[]
+}
+
+// ---- LGPD ----
+export interface AcessoPacienteDto {
+  dataHora: string
+  acao: string
+  usuario: string | null
+  detalhe: string | null
+}
+
+export interface AnonimizacaoResultado {
+  pacienteId: string
+  midiasRemovidas: number
+  anamnesesAfetadas: number
+  quando: string
 }

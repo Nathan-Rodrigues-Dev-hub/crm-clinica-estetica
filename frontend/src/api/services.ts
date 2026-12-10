@@ -1,5 +1,7 @@
 import { api } from './client'
 import type {
+  AcessoPacienteDto,
+  AnonimizacaoResultado,
   AberturaLinkDto,
   AgendamentoDto,
   AnamneseDetalhe,
@@ -12,6 +14,8 @@ import type {
   DuplicidadeResponse,
   IntakeResultado,
   LinkGeradoDto,
+  LinkPublicoDto,
+  RelatorioOrigensDto,
   MidiaDto,
   PacienteDto,
   PacienteListItem,
@@ -89,6 +93,25 @@ export const publicAnamneseApi = {
     api.post<IntakeResultado>(`/api/public/anamnese/${token}`, payload),
 }
 
+// ---- Link fixo da clínica (sem login): bio do Instagram, QR code, anúncio ----
+export const publicClinicaApi = {
+  abrir: (codigo: string) => api.get<AberturaLinkDto>(`/api/public/clinica/${encodeURIComponent(codigo)}`),
+  submeter: (codigo: string, origem: string, payload: unknown) =>
+    api.post<IntakeResultado>(`/api/public/clinica/${encodeURIComponent(codigo)}`, payload, {
+      params: { origem: origem || undefined },
+    }),
+}
+
+export const clinicaApi = {
+  linkPublico: () => api.get<LinkPublicoDto>('/api/clinica/link-publico'),
+  configurarLinkPublico: (codigo: string, ativo: boolean) =>
+    api.put<LinkPublicoDto>('/api/clinica/link-publico', { codigo, ativo }),
+}
+
+export const relatoriosApi = {
+  origens: (de?: string, ate?: string) => api.get<RelatorioOrigensDto>('/api/relatorios/origens', { params: { de, ate } }),
+}
+
 // ---- Triagem ----
 export const triagemApi = {
   fila: (status?: StatusSolicitacao) =>
@@ -127,4 +150,12 @@ export const midiasApi = {
   conteudo: (id: string) => api.get<Blob>(`/api/midias/${id}/conteudo`, { responseType: 'blob' }),
   renomear: (id: string, nomeArquivo: string) => api.patch<MidiaDto>(`/api/midias/${id}`, { nomeArquivo }),
   remover: (id: string) => api.delete(`/api/midias/${id}`),
+}
+
+// ---- LGPD (Admin) ----
+export const lgpdApi = {
+  acessos: (pacienteId: string) => api.get<AcessoPacienteDto[]>(`/api/lgpd/pacientes/${pacienteId}/acessos`),
+  exportar: (pacienteId: string) => api.get<unknown>(`/api/lgpd/pacientes/${pacienteId}/exportar`),
+  anonimizar: (pacienteId: string, motivo: string) =>
+    api.post<AnonimizacaoResultado>(`/api/lgpd/pacientes/${pacienteId}/anonimizar`, { motivo }),
 }

@@ -13,9 +13,11 @@ public class TriagemService
     private readonly ICurrentUser _user;
     private readonly IClock _clock;
     private readonly AgendaService _agenda;
+    private readonly IAuditLogger _audit;
 
-    public TriagemService(IAppDbContext db, ICurrentUser user, IClock clock, AgendaService agenda)
+    public TriagemService(IAppDbContext db, ICurrentUser user, IClock clock, AgendaService agenda, IAuditLogger audit)
     {
+        _audit = audit;
         _db = db;
         _user = user;
         _clock = clock;
@@ -36,7 +38,7 @@ public class TriagemService
             {
                 s.Id, s.PacienteId, PacienteNome = s.Paciente!.Nome, s.Paciente.Telefone,
                 Procedimento = s.ProcedimentoInteresse != null ? s.ProcedimentoInteresse.Nome : (s.ProcedimentoInteresseTexto ?? "—"),
-                s.Status, s.DataEnvio, s.Anamnese
+                s.Status, s.DataEnvio, s.Anamnese, s.Origem, s.ViaLinkPublico
             })
             .ToListAsync(ct);
 
@@ -52,7 +54,7 @@ public class TriagemService
                 atencao = alertas.Count(a => a.Nivel == NivelAlerta.Atencao);
             }
             return new SolicitacaoListItem(l.Id, l.PacienteId, l.PacienteNome, l.Telefone, l.Procedimento,
-                l.Status, l.DataEnvio, impede, atencao);
+                l.Status, l.DataEnvio, l.Origem, l.ViaLinkPublico, impede, atencao);
         }).ToList();
 
         return Result.Ok(itens);
@@ -77,9 +79,14 @@ public class TriagemService
             procedimento,
             s.Status, s.DataEnvio, s.MotivoRecusa, s.AgendamentoId,
             new AnamneseDetalhe(a.Id, a.DataPreenchimento, a.Peso, a.Altura, a.Imc,
-                a.PressaoArterial, a.MotivoEstetico, a.AceiteDeclaracao, a.Respostas),
+                a.PressaoArterial, a.MotivoEstetico, a.AceiteDeclaracao, a.Respostas,
+                a.ConsentimentoDadosSaude, a.DataHoraConsentimento),
             alertas,
             AlertasAnamnese.MotivoRecusaSugerido(alertas));
+
+        // RF36 — trilha de quem abriu a anamnese (registrada no paciente para o histórico dele).
+        await _audit.RegistrarAsync(AcoesAuditoria.AcessoAnamnese, "Paciente", s.PacienteId,
+            "Triagem", ct);
 
         return Result.Ok(dto);
     }

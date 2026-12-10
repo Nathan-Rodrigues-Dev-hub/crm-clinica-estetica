@@ -9,6 +9,7 @@ namespace Crm.Application.Features.Triagem;
 public record SolicitacaoListItem(
     Guid Id, Guid PacienteId, string PacienteNome, string? Telefone,
     string ProcedimentoInteresse, StatusSolicitacao Status, DateTime DataEnvio,
+    string? Origem, bool ViaLinkPublico,
     int? QtdImpedimentos = null, int? QtdAtencao = null);
 
 /// <summary>Detalhe da solicitação incluindo a anamnese (dado clínico sensível — Admin/Profissional).</summary>
